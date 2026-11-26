@@ -1,0 +1,16 @@
+# 소스는 UTF-8로 관리합니다. text=auto는 텍스트와 바이너리를 구분하고 아래 규칙으로 줄 끝을 고정합니다.
+* text=auto
+*.java text eol=lf
+*.gradle text eol=lf
+*.properties text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+gradlew text eol=lf
+# Windows 실행 스크립트는 checkout 시 CRLF를 사용합니다.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+# core·선택한 SDK/Utils JAR과 Wrapper JAR은 바이너리이며 의도적으로 버전 관리할 수 있습니다.
+*.jar -text
+*.zip -text

@@ -1,0 +1,196 @@
+// 빌드 자체에 필요한 라이브러리 설정입니다. 업무 실행 의존성과 구분하여 승인한 전이 버전을 고정합니다.
+buildscript {
+    // GHSA-j288-q9x7-2f5v에 대응한 Boot 플러그인 전이 의존성입니다. BOM·캐시·CVE 조회 결과를 함께 관리합니다.
+    configurations.classpath.resolutionStrategy.force('org.apache.commons:commons-lang3:3.20.0')
+    configurations.classpath.resolutionStrategy.activateDependencyLocking()
+    def pluginLock = file('buildscript-gradle.lockfile')
+    def hasPluginLockState = pluginLock.isFile() && pluginLock.readLines('UTF-8').any { raw ->
+        def line = raw.trim()
+        def parts = line.split('=', -1)
+        !line.startsWith('#') && parts.length == 2 && parts[0].split(':').length == 3 && parts[1].split(',').contains('classpath')
+    }
+    if (!gradle.startParameter.writeDependencyLocks && !hasPluginLockState) {
+        throw new GradleException('Build-plugin lock is missing or has no classpath lock state. Restore the tracked buildscript-gradle.lockfile or explicitly run lockDependencies --write-locks.')
+    }
+}
+
+plugins {
+    // 자바 소스 컴파일·테스트·JAR 작업을 활성화합니다.
+    id 'java'
+    // 검증한 정식 Boot 버전으로 실행 가능한 bootJar와 bootRun을 제공합니다. 플러그인도 사전 캐시에 있어야 합니다.
+    id 'org.springframework.boot' version '4.1.3'
+}
+
+// 업무 애플리케이션의 Maven 그룹이며 생성 시 기본 패키지로 치환됩니다.
+group = 'com.kiwoombank.web'
+// 업무 애플리케이션 자체 버전입니다. 프레임워크 배포 버전과 별개이며 업무 릴리스 정책에 맞춰 변경합니다.
+version = '0.1.0-SNAPSHOT'
+
+java {
+    // 자바 문법 기준은 21입니다. STS Gradle JVM과 설치한 JDK도 회사 표준 21로 맞춥니다.
+    sourceCompatibility = JavaVersion.VERSION_21
+    // 생성 class 파일 대상도 자바 21로 맞춥니다. 아래 release 옵션으로 표준 API 범위도 고정합니다.
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    // 준비 캐시를 해석하도록 기존 저장소 식별자를 유지합니다.
+    // --offline 빌드는 이 주소로 다운로드하지 않으므로 저장소 서버가 필요하지 않습니다.
+    mavenCentral()
+}
+
+dependencies {
+    // Boot BOM이 기본·선택 전이 의존성의 호환 버전을 관리합니다. 개별 최신 버전을 임의 혼합하지 않습니다.
+    implementation platform('org.springframework.boot:spring-boot-dependencies:4.1.3')
+    // SDK·Utils의 POI가 사용하는 Log4j API와 Core·SLF4J·JUL 브리지 버전을 함께 맞춥니다.
+    implementation platform('org.apache.logging.log4j:log4j-bom:2.26.1')
+    // 항상 포함하는 Servlet 기반 Spring Boot MVC입니다. WebFlux 스타터는 추가하지 않습니다.
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    // 별도 선택 없이 항상 Log4j2 Core·SLF4J 2 바인딩·JUL 브리지를 포함합니다.
+    implementation 'org.springframework.boot:spring-boot-starter-log4j2'
+    // 생성 프로젝트에 복사된 독립 core JAR입니다. 프레임워크 업그레이드 시 JAR·설정·검증을 함께 맞춥니다.
+    implementation files('libs/togate-core-0.7.1.jar')
+// CLI·STS에서 정규화한 선택 기능의 좌표가 생성 시 채워집니다. 기능별 최소 설정 파일도 함께 생성됩니다.
+    // Thymeleaf 화면과 REST API를 함께 제공합니다.
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    // Spring AOP 메서드 로그 선택 설정: 의존성 변경 시 준비 캐시·CVE 조회·오프라인 검증도 갱신합니다.
+    implementation 'org.springframework:spring-aop'
+    implementation 'org.aspectj:aspectjweaver'
+    // MyBatis 선택 설정: 의존성 변경 시 준비 캐시·CVE 조회·오프라인 검증도 갱신합니다.
+    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:4.1.0'
+    // Oracle JDBC (ojdbc8 / 19.33.0.0) 선택 설정: 의존성 변경 시 준비 캐시·CVE 조회·오프라인 검증도 갱신합니다.
+    runtimeOnly('com.oracle.database.jdbc:ojdbc8:19.33.0.0') {
+        version { strictly '19.33.0.0' }
+    }
+    // HTTP RestClient 선택 설정: 의존성 변경 시 준비 캐시·CVE 조회·오프라인 검증도 갱신합니다.
+    // Spring Security 선택 설정: 의존성 변경 시 준비 캐시·CVE 조회·오프라인 검증도 갱신합니다.
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    // Togate SDK (BE 0.1.0-rc.2) 선택 설정: 의존성 변경 시 준비 캐시·CVE 조회·오프라인 검증도 갱신합니다.
+    // 선택한 회사 SDK 실행 JAR입니다. sources JAR는 classpath에 넣지 않습니다.
+    implementation files('lib/togate-modules-be-0.1.0-rc.2.jar')
+    implementation('org.apache.poi:poi-ooxml:6.0.0') {
+        exclude group: 'org.apache.poi', module: 'poi-ooxml-lite'
+    }
+    implementation 'org.apache.poi:poi-ooxml-full:6.0.0'
+    implementation 'org.jsoup:jsoup:1.23.2'
+    implementation 'org.commonmark:commonmark:0.30.0'
+    implementation 'org.commonmark:commonmark-ext-gfm-tables:0.30.0'
+    implementation 'org.commonmark:commonmark-ext-gfm-strikethrough:0.30.0'
+    implementation('org.apache.tika:tika-core:4.2.0') {
+        exclude group: 'org.commonmark'
+    }
+    implementation 'org.yaml:snakeyaml:2.6'
+    implementation 'org.apache.commons:commons-compress:1.28.0'
+    implementation 'org.tukaani:xz:1.12'
+    implementation 'com.github.junrar:junrar:8.1.2'
+    implementation 'com.twelvemonkeys.imageio:imageio-webp:3.15.3'
+    implementation 'com.twelvemonkeys.imageio:imageio-bmp:3.15.3'
+    implementation 'org.apache.xmlgraphics:batik-transcoder:1.20'
+    implementation 'org.apache.xmlgraphics:batik-codec:1.20'
+    // Togate Utils 선택 설정: 의존성 변경 시 준비 캐시·CVE 조회·오프라인 검증도 갱신합니다.
+    implementation files('libs/togate-utils-0.7.1.jar')
+    implementation 'org.jsoup:jsoup:1.23.2'
+    implementation('org.apache.poi:poi-ooxml:6.0.0') {
+        exclude group: 'org.apache.poi', module: 'poi-ooxml-lite'
+    }
+    implementation 'org.apache.poi:poi-ooxml-full:6.0.0'
+    implementation 'org.apache.commons:commons-compress:1.28.0'
+    implementation 'org.apache.commons:commons-lang3:3.20.0'
+    // Bean Validation 선택 설정: 의존성 변경 시 준비 캐시·CVE 조회·오프라인 검증도 갱신합니다.
+    implementation 'org.hibernate.validator:hibernate-validator'
+
+    // 테스트 라이브러리에도 같은 BOM 기준을 적용하여 실행·테스트 버전 차이를 줄입니다.
+    testImplementation platform('org.springframework.boot:spring-boot-dependencies:4.1.3')
+    // 기본 Spring Boot 테스트 도구와 JUnit·검증 도구를 포함합니다. 운영 실행 JAR의 업무 기능으로 노출하지 않습니다.
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    // 오프라인 Gradle 테스트 실행에 필요한 JUnit Platform launcher를 명시합니다.
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// 승인한 Kafka 압축·RabbitMQ 전이 의존성을 수정 버전으로 고정합니다. 버전 변경 후 호환·CVE 검사를 다시 수행합니다.
+configurations.configureEach {
+    // 선택 기능의 starter가 추가되어도 Logback과 Log4j2→SLF4J 역방향 브리지는 가져오지 않습니다.
+    exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+    exclude group: 'ch.qos.logback'
+    exclude group: 'org.apache.logging.log4j', module: 'log4j-to-slf4j'
+    exclude group: 'org.slf4j', module: 'jul-to-slf4j'
+    // The Boot BOM still selects 11.0.27. Use the patched Tomcat components together.
+    resolutionStrategy.force('org.apache.tomcat.embed:tomcat-embed-core:11.0.29',
+        'org.apache.tomcat.embed:tomcat-embed-el:11.0.29',
+        'org.apache.tomcat.embed:tomcat-embed-websocket:11.0.29')
+    // LZ4 fork·Snappy·AMQP client의 고정 목록입니다. 해당 기능 미선택 시 없는 라이브러리를 새로 추가하지는 않습니다.
+    resolutionStrategy.force('at.yawk.lz4:lz4-java:1.13.0',
+        'org.xerial.snappy:snappy-java:1.1.10.12',
+        'com.rabbitmq:amqp-client:5.37.0')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    // 더 높은 JDK로 실행해도 자바 21 표준 API·바이트코드 범위를 벗어나는 컴파일을 막습니다.
+    options.release = 21
+    // 소스의 한글 주석·문자열을 UTF-8로 컴파일합니다.
+    options.encoding = 'UTF-8'
+    // MVC 바인딩·리플렉션에서 자바 매개변수 이름을 유지합니다.
+    options.compilerArgs.add('-parameters')
+}
+
+tasks.withType(Test).configureEach {
+    // JUnit Platform으로 테스트를 발견·실행합니다. 선택 기능의 실제 연동 테스트는 별도 환경을 준비합니다.
+    useJUnitPlatform()
+}
+
+dependencyLocking {
+    // 해석 버전을 잠금 파일로 고정합니다. 새 조합은 준비 캐시로 --offline --write-locks 검증 후 잠금을 반영합니다.
+    lockAllConfigurations()
+    lockMode = LockMode.STRICT
+}
+
+// 신규 조합도 생성 staging에서 이 작업을 실행한 뒤 게시합니다. 모든 해석은 --offline입니다.
+// 승인된 반입 목록 밖의 좌표는 캐시에 있어도 초기 잠금에 포함하지 않습니다.
+def dependencyRows = {
+    def graph = configurations.findAll { it.canBeResolved } + [buildscript.configurations.classpath]
+    graph.collectMany { it.resolvedConfiguration.resolvedArtifacts as List }
+        .collect { [group: it.moduleVersion.id.group, name: it.name, version: it.moduleVersion.id.version] }
+        .unique().sort { a, b -> "${a.group}:${a.name}:${a.version}" <=> "${b.group}:${b.name}:${b.version}" }
+}
+
+tasks.register('lockDependencies') {
+    group = 'verification'
+    description = '반입한 승인 목록을 기준으로 모든 해석 가능한 구성을 잠급니다. --offline --write-locks가 필요합니다.'
+    doLast {
+        if (!gradle.startParameter.writeDependencyLocks) {
+            throw new GradleException('Use build.cmd lockDependencies --write-locks to explicitly prepare or update dependency locks.')
+        }
+        def approval = layout.projectDirectory.file('.togate/dependency-inventory.json').asFile
+        if (!approval.isFile()) {
+            throw new GradleException('Approved dependency inventory is missing. Run Togate --bootstrap with the matching runtime.')
+        }
+        def imported = new groovy.json.JsonSlurper().parse(approval)
+        if (!(imported instanceof List) || imported.isEmpty() || imported.any { !it.group || !it.name || !it.version }) {
+            throw new GradleException('Approved dependency inventory is invalid.')
+        }
+        def approved = imported.collect { "${it.group}:${it.name}:${it.version}".toString() } as Set
+        def rows = dependencyRows()
+        def unexpected = rows.collect { "${it.group}:${it.name}:${it.version}".toString() }.findAll { !approved.contains(it) }
+        if (!unexpected.isEmpty()) {
+            throw new GradleException('Dependencies are outside the approved runtime inventory: ' + unexpected.join(', '))
+        }
+        def snapshot = layout.projectDirectory.file('gradle/dependency-inventory.json').asFile
+        snapshot.parentFile.mkdirs()
+        snapshot.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(rows)) + '\n'
+    }
+}
+
+// 기존 검증 도구가 읽는 출력 경로와 좌표 목록 형식을 유지합니다.
+tasks.register('dependencyInventory') {
+    doLast {
+        def output = layout.buildDirectory.file('reports/dependencies/inventory.json').get().asFile
+        output.parentFile.mkdirs()
+        output.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(dependencyRows())) + '\n'
+    }
+}
+
+// 설정 예시 (주석이며 바로 실행되지 않습니다.)
+// 새 라이브러리는 준비 PC에서 직접·전이·테스트·빌드 의존성을 확보하고 CVE 검사·오프라인 빌드를 마친 뒤 추가합니다.
+// 예시 좌표: implementation 'org.springframework.boot:spring-boot-starter-validation' (캐시 준비 후 dependencies 블록에 적용).
+// 현재 기본 검증 기능은 생성 옵션 validation을 사용합니다. 같은 기능을 중복 추가하기 전에 카탈로그를 확인합니다.
+// 실행 예시: build.cmd clean build 또는 build.cmd dependencyInventory --write-locks

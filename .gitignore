@@ -1,0 +1,22 @@
+# 캐시·로컬 Gradle ZIP·빌드 출력·비밀/PC 설정을 제외합니다. 회사 SDK JAR는 lib에서 형상 관리할 수 있습니다.
+.gradle/
+.togate/
+.togate-bootstrap-*/
+gradle/distributions/
+build/
+logs/
+secrets/
+.env
+.settings/org.eclipse.buildship.core.prefs
+gradle.properties
+
+# 로컬 배포본·IDE·PC별 설정입니다. lib/*.jar 및 libs/*.jar는 의도적으로 제외하지 않습니다.
+/gradle/distributions/
+/uploads/
+/.idea/
+*.iml
+/.classpath
+/.project
+/.settings/
+.DS_Store
+Thumbs.db

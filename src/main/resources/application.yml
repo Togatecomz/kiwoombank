@@ -1,0 +1,245 @@
+# 모든 환경이 공유하는 시작점입니다. core·선택 기능의 공통 설정을 통합하고 선택한 환경 YAML의 값으로 덮어씁니다.
+# 환경 파일에서 togate.mode나 spring.profiles.active를 다시 정의하지 않습니다.
+# 공통 응답·예외·요청/실행/SQL 로그의 기본 스위치입니다. 환경 정책은 application_local/dev/prod.yml에서 덮어씁니다.
+# AOP 선택 시 업무 service 패키지의 public 메서드 실행 결과와 소요 시간을 기록합니다.
+# Spring Web의 partnerRestClient Bean을 구성합니다. 별도 HTTP 라이브러리나 시작 시 외부 요청을 추가하지 않습니다.
+# Thymeleaf 화면용 세션 계정입니다. JWT 조합에서도 화면 계정과 API JWT 설정은 각각 필요합니다.
+# Togate SDK BE 0.1.0-rc.2 선택 시 application.yml에 병합합니다. 성공 응답과 SDK 오류 DTO를 core envelope로 감싸지 않습니다.
+# 이 JAR는 서버가 아닌 라이브러리입니다. 포트·DB·인증은 생성된 프로젝트가 관리합니다.
+# Togate Utils의 Bean/웹 연동 설정입니다. 정적 변환·포맷팅·마스킹 함수는 설정 없이 호출합니다.
+togate:
+  # TOGATE_MODE 미설정 시 local입니다. local/dev/prod만 허용하며 빈 값·다른 값은 시작 오류입니다.
+  mode: ${TOGATE_MODE:local}
+  web:
+    cors:
+      # 기본 빈 값은 교차 출처를 허용하지 않습니다. 예: https://app.example.com,http://localhost:5173
+      allowed-origins: ${TOGATE_CORS_ALLOWED_ORIGINS:}
+      # 세션 쿠키를 교차 출처에서 사용해야 할 때만 true로 설정하고 정확한 출처를 공급합니다.
+      allow-credentials: ${TOGATE_CORS_ALLOW_CREDENTIALS:false}
+  core:
+    # 기본 true로 core 자동 구성을 사용합니다. false로 끄려면 생성 코드의 공통 Bean 참조와 대체 구현도 함께 정비해야 합니다.
+    enabled: true
+    web:
+      # 생성 시 선택한 기본 화면 정책입니다. API/ResponseBody/ResponseEntity 계약은 FE와 관계없이 유지합니다.
+      frontend: thymeleaf
+    exception:
+      # API는 공통 JSON, Thymeleaf 화면은 오류 뷰로 처리합니다. false면 프로젝트가 직접 오류 정책을 제공합니다.
+      enabled: true
+      # 기본 true로 처리되지 않은 오류의 stack trace를 서버 로그에 기록합니다. false면 오류 유형 중심으로 남깁니다. 운영 로그 접근 권한을 제한합니다.
+      log-stacktrace: true
+      # dev/prod는 메시지를 제외하고 예외 유형·스택 프레임만 기록하도록 덮어씁니다.
+      include-message: true
+    logging:
+      http:
+        # 기본 true로 요청 시작·종료와 상태·시간·requestId를 기록합니다. false여도 requestId 전달은 유지합니다.
+        enabled: true
+        query-mode: none
+        path-mode: route
+        max-query-length: 4096
+        # WARN 지연 기준은 기본 1s, 허용값은 양수 Duration입니다. 환경별 파일의 같은 키로 덮어쓸 수 있습니다.
+        slow-threshold: 1s
+      execution:
+        # 기본 업무 메서드 로그는 aop 선택 여부와 관계없이 등록됩니다. 인자·반환값은 수집하지 않습니다.
+        enabled: true
+        slow-threshold: 1s
+      sql:
+        # DataSource가 있는 경우 JDBC·JPA·MyBatis의 실제 SQL 실행을 기록합니다.
+        enabled: true
+        detail-mode: none
+        format: true
+        max-length: 4096
+        slow-threshold: 1s
+  features:
+    method-logging:
+      # 기본 true이며 false면 메서드 로그 Aspect Bean을 만들지 않습니다. 실제 출력은 logging.level.togate.method=DEBUG가 필요합니다.
+      enabled: true
+    rest-client:
+      # PARTNER_BASE_URL 기본값은 http://localhost:9090입니다. 실제 제휴 API의 http(s) 주소를 지정하며 사용자 입력 URL을 그대로 사용하지 않습니다.
+      base-url: ${PARTNER_BASE_URL:http://localhost:9090}
+      # PARTNER_CONNECT_TIMEOUT 기본 3s입니다. 반드시 양수 Duration이며 연결 생성 제한입니다.
+      connect-timeout: ${PARTNER_CONNECT_TIMEOUT:3s}
+      # PARTNER_READ_TIMEOUT 기본 10s입니다. 반드시 양수 Duration이며 응답 읽기 제한입니다. 업무 처리 SLA에 맞춥니다.
+      read-timeout: ${PARTNER_READ_TIMEOUT:10s}
+    security:
+      # 초기 계정은 USER 역할이며 기본값은 없습니다. 실제 사용자 저장소는 ThymeleafSessionSecurity.java에서 연결합니다.
+      username: togate #${TOGATE_SECURITY_USERNAME}
+      # 12자 이상 비밀번호를 실행 환경의 비밀 주입 수단으로 공급합니다.
+      password: togate123456 #${TOGATE_SECURITY_PASSWORD}
+  sdk:
+    providers:
+      grid:
+        # true면 company_sample 빈 페이지 예제를 등록합니다. 실제 Provider만 쓸 때 false로 바꾸거나 예제 구현을 수정합니다.
+        enabled: true
+      validation:
+        # true면 company_sample 이름 필수/100자 검증 예제를 등록합니다. 저장·실제 업무 인가를 대신하지 않습니다.
+        enabled: true
+  modules:
+    # SDK 전체 활성화입니다. false는 SDK 자동 서비스를 끕니다. JAR/전이 의존성 자체를 빌드에서 제거하지는 않습니다.
+    enabled: true
+    # SDK 전용 HTTP 경로입니다. /로 시작하고 끝 /가 없는 고정 경로를 씁니다. 예: /api/company-modules
+    base-path: ${TOGATE_SDK_BASE_PATH:/api/modules}
+    # 비멀티파트 SDK 요청 본문 상한입니다(바이트). 기본 16MiB, 허용 1KiB..64MiB; 서블릿 업로드 한도와 별도입니다.
+    max-request-bytes: ${TOGATE_SDK_MAX_REQUEST_BYTES:16777216}
+    grid:
+      # CSV/XLSX 입출력 기본 서비스·API를 등록합니다. false면 관련 기본 기능을 끕니다.
+      enabled: true
+    editor:
+      # HTML/Markdown 정제와 표시용 HTML·CSP 생성 API입니다. 저장 DB를 제공하지 않습니다.
+      enabled: true
+    chart:
+      # 데이터 범주별 집계 API입니다. FE 차트 렌더링이나 실시간 DB 수집은 제공하지 않습니다.
+      enabled: true
+    date:
+      # 시간대별 날짜 범위 정규화 API입니다. 서버 기본 시간대 변경을 대신하지 않습니다.
+      enabled: true
+    data:
+      # GridDataProvider 빈이 있을 때 원격 페이지 조회 API를 등록합니다. 인증 Principal이 필요합니다.
+      enabled: true
+    validation:
+      # ModuleValidator 빈이 있을 때 검증 API를 등록합니다. 접근 권한·저장 트랜잭션은 회사 구현이 담당합니다.
+      enabled: true
+    upload:
+      # 기본 false: 저장소/API/폴더를 만들지 않습니다. true로 바꿀 때 아래 root와 인증·회사 업로드 정책을 함께 구현합니다.
+      enabled: ${TOGATE_SDK_UPLOAD_ENABLED:false}
+      # 활성화 시 비공개·비실행 절대 경로를 지정합니다. 예: TOGATE_SDK_UPLOAD_ROOT=C:/TogatePrivate/uploads
+      root: ${TOGATE_SDK_UPLOAD_ROOT:}
+      # 단일 파일 최대 바이트입니다. 기본 10MiB; 허용 1바이트..100MiB. Servlet 전역 한도도 별도로 충족해야 합니다.
+      max-bytes: 10485760
+      # 이미지 최대 가로×세로 픽셀 수입니다. 기본 2천만, 최대 4천만입니다.
+      max-image-pixels: 20000000
+      # 단일 요청에서 허용할 파일 수입니다. 기본 SDK 상한은 20이며 이 예제는 1개로 제한합니다.
+      max-files-per-request: 1
+      # 단일 요청의 파일 합계 바이트입니다. 이 예제는 10MiB이며 허용 범위는 1바이트..1GiB입니다.
+      max-total-file-bytes-per-request: 10485760
+      # 단일 로컬 저장소가 보관할 데이터 파일 개수입니다. 기본 1000, 최대 100000입니다.
+      max-files: 1000
+      # 로컬 저장소 전체 바이트 상한입니다. 단일 파일 상한 이상이어야 합니다. 기본 100MiB입니다.
+      max-storage-bytes: 104857600
+      # 새 파일의 전역 확장자 상한입니다. 업무 Provider가 허용하더라도 이 목록과 형식 검사를 모두 통과해야 합니다.
+      allowed-extensions: [pdf, txt, png, jpg, jpeg, gif, webp]
+      # 에디터 미디어별 허용 목록입니다. 전체 목록과 업무 정책의 교집합으로 적용됩니다.
+      image-extensions: [png, jpg, jpeg, gif, webp]
+      # 기본은 동영상·오디오 허용 없음입니다. 업무 정책/실제 검증 범위를 확인한 뒤 목록을 추가합니다.
+      video-extensions: []
+      audio-extensions: []
+      # 고아/임시 파일의 실제 삭제는 기본 비활성화입니다. 자동 스케줄러나 관리 API를 만들지 않습니다.
+      cleanup-enabled: false
+      # 정리 최소 경과 시간입니다. 기본 24시간이며 최소 1시간입니다.
+      cleanup-min-age: 24h
+  utils:
+    enabled: true
+    json:
+      enabled: true
+      # JSON 입력/출력 문자 수 제한입니다. 날짜/필드 이름은 호스트 Jackson 설정을 따릅니다.
+      max-characters: 500000
+    sanitize:
+      enabled: true
+      # 지정한 필드·파라미터만 정책을 적용합니다. 비밀번호·토큰 등은 자동 변경하지 않습니다.
+      # HTML 엔티티 변환: @SanitizedParam/@Sanitize의 policy="html-escape"를 명시합니다.
+      max-characters: 500000
+      max-depth: 64
+      max-nodes: 50000
+    pagination:
+      enabled: true
+      # 외부 페이지 번호는 1부터 시작합니다. DB/JPA 의존성을 자동 추가하지 않습니다.
+      default-size: 20
+      max-size: 500
+      max-offset: 1000000
+    tabular:
+      # 모든 셀은 문자열입니다. 첫 행을 헤더로 자동 해석하거나 숫자/수식을 추측하지 않습니다.
+      enabled: true
+      max-rows: 10000
+      max-columns: 256
+      max-cells: 100000
+      max-cell-characters: 32767
+      max-file-bytes: 10485760
+      max-expanded-bytes: 67108864
+      max-zip-entries: 256
+# Oracle Thin JDBC 드라이버 선택입니다. 별도 네이티브 Oracle Client 없이 사용하며 DB 서버는 포함하지 않습니다.
+
+# Servlet 멀티파트 한도는 SDK뿐 아니라 해당 애플리케이션의 모든 멀티파트 API에 적용됩니다.
+# 다른 업무 업로드를 추가할 때 기존 한도와 충돌하는지 함께 검토하고 환경변수로 조정합니다.
+# Validation 선택 기능은 jakarta.validation과 Hibernate Validator로 DTO의 @Valid 검증을 제공합니다.
+spring:
+  application:
+    # 생성한 프로젝트 이름입니다. 로그·운영 식별자로 사용하며 kiwoombank는 생성 시 치환됩니다.
+    name: kiwoombank
+  profiles:
+    # 선택 모드와 Spring 활성 프로필을 맞춥니다. 별도 프로필 인자가 모드와 다르면 시작을 거부합니다.
+    active: ${togate.mode:local}
+  config:
+    # 밑줄 이름의 환경 파일을 명시적으로 가져옵니다. 환경별 값이 공통값보다 우선합니다.
+    import: classpath:application_${togate.mode:local}.yml
+  datasource:
+    # 선택한 드라이버 클래스는 oracle.jdbc.OracleDriver입니다. 다른 드라이버로 이름만 바꾸지 말고 생성 옵션·의존성·캐시를 함께 맞춥니다.
+    driver-class-name: oracle.jdbc.OracleDriver
+  servlet:
+    multipart:
+      # 파일별 요청 상한입니다. SDK의 10MiB 기본 파일 한도에 맞춥니다. 예: TOGATE_SDK_MULTIPART_MAX_FILE_SIZE=20MB
+      max-file-size: ${TOGATE_SDK_MULTIPART_MAX_FILE_SIZE:10MB}
+      # 파일과 멀티파트 부가 정보를 포함한 전체 요청 상한입니다. 파일 합계 제한보다 충분히 크게 잡습니다.
+      max-request-size: ${TOGATE_SDK_MULTIPART_MAX_REQUEST_SIZE:12MB}
+  mvc:
+    problemdetails:
+      # false로 Spring RFC 9457 ProblemDetail 출력을 사용하지 않습니다. togate-core 공통 JSON 오류 응답과 형식을 맞춥니다.
+      enabled: false
+server:
+  # SERVER_PORT 미설정 시 HTTP 8080입니다. 운영 서비스 포트를 지정하고 0은 테스트용 임시 포트로만 사용합니다.
+  port: ${SERVER_PORT:8081}
+logging:
+  level:
+    # 전체 라이브러리 기본 로그 수준입니다. INFO 기본이며 OFF/ERROR/WARN/INFO/DEBUG/TRACE를 사용합니다.
+    root: INFO
+  pattern:
+    # 콘솔 로그 수준 옆에 MDC의 requestId를 출력하여 공통 JSON 응답·요청 로그를 연결합니다.
+    level: "%5p [requestId=%X{requestId}]"
+# MyBatis Mapper XML 위치와 SQL 매핑 기본값입니다. 생성된 Mapper 인터페이스의 SQL은 mappers/sample/DatabaseProbeMapper.xml에서 관리합니다.
+mybatis:
+  # classpath의 mappers 하위 XML을 재귀 조회합니다. 실제 파일 위치에 맞춰 조정하며 classpath*:는 여러 JAR도 검색합니다.
+  mapper-locations: classpath*:mappers/**/*.xml
+  configuration:
+    # 공통 JDBC 로거가 환경별 마스킹을 담당합니다. MyBatis의 원문/바인딩/결과 행 출력 우회를 끕니다.
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+    # true로 DB의 snake_case 컬럼을 자바 camelCase 필드에 연결합니다. 명시적 resultMap이 필요하면 Mapper별로 정의합니다.
+    map-underscore-to-camel-case: true
+    # 문장 실행 제한은 기본 5초이며 단위는 초입니다. SQL별 timeout 또는 드라이버·DB 정책에 따라 다르게 동작할 수 있습니다.
+    default-statement-timeout: 5
+
+# 설정·사용 예시 (아래 주석은 실행 설정이 아닙니다.)
+# 실행 예시: java -jar build/libs/kiwoombank-0.1.0-SNAPSHOT.jar --togate.mode=dev
+# 환경변수 예시: TOGATE_MODE=prod, SERVER_PORT=8081 (실제 주입 방식은 실행 도구에 맞춥니다).
+
+# 설정·사용 예시 (아래 주석은 실행 설정이 아닙니다.)
+# 개별 HTTP 로그 중지 예시: enabled: false (togate.core.logging.http 아래).
+# 본문·인증 헤더는 수집하지 않습니다. local에서만 SQL 바인딩/HTTP 쿼리를 원문으로 출력합니다.
+
+# 설정·사용 예시 (아래 주석은 실행 설정이 아닙니다.)
+# 출력 수준 예시: logging.level.togate.method: DEBUG
+# 인자·본문·반환값은 기록하지 않아 업무 데이터와 인증정보가 로그에 섞이지 않게 합니다.
+
+# 설정·사용 예시 (아래 주석은 실행 설정이 아닙니다.)
+# XML 경로 예시: classpath*:mappers/orders/**/*.xml
+# Oracle용 최소 조회는 select 1 from dual이며 다른 DB 예제와 구분됩니다.
+
+# 설정·사용 예시 (아래 주석은 실행 설정이 아닙니다.)
+# 서비스 이름 URL 예시: jdbc:oracle:thin:@//db.example.internal:1521/ORCLPDB1
+# SID 형식·Wallet·TCPS·UCP가 필요하면 회사 DB 정책에 맞춰 별도 구성합니다.
+
+# 설정·사용 예시 (아래 주석은 실행 설정이 아닙니다.)
+# 환경변수 예시: PARTNER_BASE_URL=https://partner.example.internal, PARTNER_READ_TIMEOUT=5s
+# 자동 redirect는 사용하지 않습니다. 인증 헤더·재시도·오류 매핑은 업무 API 계약에 맞춰 추가합니다.
+
+# POST /login은 CSRF 폼 토큰을 검증하고 저장된 화면 또는 /로 이동합니다. POST /logout은 /login?logout으로 이동합니다.
+# 화면 세션이 만료되면 /login?expired로 이동합니다. /admin/**는 ADMIN 역할을 요구합니다.
+# JWT 없는 API 세션 모드는 /api/login·/api/logout과 /api/security/csrf를 사용하며 JSON 응답을 유지합니다.
+# JWT를 선택하면 /api/**·/actuator/**·/ws/**는 Bearer 전용이며 화면 세션만으로 API를 인증하지 않습니다.
+# 분리 출처 React 클라이언트의 CORS·쿠키 정책, 회사 OIDC/BFF 통합은 별도로 구성합니다.
+
+# 인증 예: Security만 선택 시 폼 로그인 세션과 변경 요청의 CSRF 보호를 적용합니다. API 인증/권한 실패는 JSON 401/403입니다.
+# GET /api/security/csrf로 토큰을 받고 POST /api/login에 폼 계정·쿠키·토큰을 전송한 뒤 새 토큰으로 SDK 변경 요청을 보냅니다.
+# FE ModulesClient의 headers()에 최신 CSRF 헤더를 공급합니다. 세션 쿠키만 보내거나 SDK 전체 경로를 permitAll로 바꾸지 않습니다.
+# 회사 Provider를 구현하기 전 기본 업로드 정책은 항상 거부이며 upload.enabled=true만으로 파일을 허용하지 않습니다.
+
+# 설정·사용 예시 (아래 주석은 실행 설정이 아닙니다.)
+# DTO 예시: @NotBlank String name; Controller 입력에 @Valid를 적용합니다.
+# 이 값만 true로 바꿔도 core 예외 처리기가 자동 교체되지는 않습니다.

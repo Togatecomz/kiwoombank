@@ -1,0 +1,52 @@
+# 공유 개발: 요청 시작 → 업무 실행/SQL → 요청 종료를 requestId로 연결하고 민감정보를 마스킹합니다.
+logging:
+  level:
+    com.kiwoombank.web: DEBUG
+    togate.execution: INFO
+    togate.sql: INFO
+    togate.method: DEBUG
+    # 원문 SQL/바인딩 값은 아래 공통 JDBC 로그만 사용합니다. 프레임워크 자체의 중복 출력은 끕니다.
+    org.hibernate.SQL: 'OFF'
+    org.hibernate.orm.jdbc.bind: 'OFF'
+    org.hibernate.orm.jdbc.extract: 'OFF'
+    org.hibernate.type.descriptor.sql: 'OFF'
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: 'OFF'
+    org.hibernate.orm.jdbc.error: 'OFF'
+    org.springframework.jdbc.core: INFO
+    # 매핑되지 않은 URI 원문이 Spring의 별도 WARN에 노출되지 않도록 공통 HTTP 로그만 사용합니다.
+    org.springframework.web.servlet.PageNotFound: 'OFF'
+    org.apache.ibatis: INFO
+    org.mybatis: INFO
+    com.kiwoombank.web.business.sample.mapper: INFO
+togate:
+  core:
+    exception:
+      # 원문 SQL·업무 값이 있을 수 있는 예외 메시지는 빼고 유형·스택 프레임만 기록합니다.
+      include-message: false
+    logging:
+      http:
+        query-mode: masked
+        # 경로 변수의 개인정보 대신 컨트롤러 매핑 템플릿(예: /users/{id})을 기록합니다.
+        path-mode: route
+        # 기본 민감 키·PII 패턴에 추가할 업무 파라미터 이름입니다. 예: [customerSecret]
+        sensitive-query-keys: []
+      sql:
+        # SQL 구조를 유지하고 리터럴·주석과 모든 바인딩 값을 가립니다. 위치 기반 값의 민감도 추정을 하지 않습니다.
+        detail-mode: masked
+# 모든 DB 선택의 dev/prod 접속 설정입니다. 로컬 예시 URL·계정으로 잘못 연결하지 않도록 기본값을 두지 않습니다.
+spring:
+  datasource:
+    # DB_URL 필수입니다. 선택한 H2/PostgreSQL/MySQL/Oracle 드라이버와 일치하는 JDBC URL을 주입합니다.
+    url: ${DB_URL}
+    # DB_USERNAME 필수입니다. 스키마 변경 권한과 업무 실행 권한을 분리하는 회사 DB 정책을 적용합니다.
+    username: ${DB_USERNAME}
+    # DB_PASSWORD 필수입니다. 배포 도구·비밀 저장소로 전달하고 로그·저장소에 남기지 않습니다.
+    password: ${DB_PASSWORD}
+
+# 실행 예시: java -jar app.jar --togate.mode=dev
+# DB·Redis·메시징·TCP 접속 정보는 환경변수로 주입합니다.
+
+# 설정·사용 예시 (아래 주석은 실행 설정이 아닙니다.)
+# Oracle URL 예시: jdbc:oracle:thin:@//db.example.internal:1521/ORCLPDB1
+# PostgreSQL URL 예시: jdbc:postgresql://db.example.internal:5432/orders
+# 이 파일은 운영 스키마를 자동 생성하거나 기존 데이터를 변경하지 않습니다.

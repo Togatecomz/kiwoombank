@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace와 id는 Java 인터페이스의 전체 이름·메서드 이름과 일치해야 합니다. -->
+<mapper namespace="com.kiwoombank.web.business.sample.mapper.DatabaseProbeMapper">
+    <!-- 호출 시에만 실행하는 최소 연결 확인용 SQL입니다. -->
+    <select id="ping" resultType="int">
+        select 1 from dual
+    </select>
+</mapper>
+

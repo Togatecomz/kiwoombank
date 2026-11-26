@@ -1,0 +1,36 @@
+# 로컬 개발: 요청 시작 → 업무 실행/SQL → 요청 종료를 같은 requestId로 연결합니다.
+# SQL 바인딩 값과 HTTP 쿼리는 마스킹 없이 표시하므로 실제 운영 데이터로 로컬 로그를 수집하지 않습니다.
+logging:
+  level:
+    com.kiwoombank.web: DEBUG
+    togate.execution: INFO
+    togate.sql: INFO
+    # 선택 AOP 예제의 시간 로그입니다. 기본 실행 흐름 로그는 AOP 선택 없이 제공됩니다.
+    togate.method: DEBUG
+togate:
+  core:
+    exception:
+      include-message: true
+    logging:
+      http:
+        query-mode: raw
+        path-mode: raw
+      # 한 요청의 로그 크기를 제한합니다. CR/LF 등 제어문자는 한 줄로 이스케이프합니다.
+      sql:
+        detail-mode: raw
+# oracle 드라이버의 local 접속 예시입니다. 실제 DB 서버와 계정을 준비해야 하며 생성기가 DB를 설치하지 않습니다.
+spring:
+  datasource:
+    # DB_URL로 덮어쓸 수 있으며 기본 호스트는 localhost:1521입니다. Oracle은 SERVICE_NAME, 나머지는 프로젝트 이름의 DB를 가정합니다.
+    url: ${DB_URL:jdbc:oracle:thin:@//localhost:1521/FREEPDB1}
+    # DB_USERNAME은 기본값 없이 필수입니다. 업무 DB에서 필요한 최소 권한의 전용 계정을 주입합니다.
+    username: ${DB_USERNAME}
+    # DB_PASSWORD는 기본값 없이 필수입니다. 실제 비밀번호를 YAML·소스·Git에 기록하지 않습니다.
+    password: ${DB_PASSWORD}
+
+# 실행 예시: java -jar app.jar --togate.mode=local
+# DB·브로커 옵션을 선택하면 이 파일에 로컬 접속 설정이 직접 병합됩니다.
+
+# 설정·사용 예시 (아래 주석은 실행 설정이 아닙니다.)
+# DB_URL 예시: jdbc:oracle:thin:@//db.example.internal:1521/ORCLPDB1
+# 운영에 연결할 때는 DB 보안 정책에 맞는 TLS·인증서·네트워크 제한을 별도로 설정합니다.
