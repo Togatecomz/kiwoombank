@@ -22,6 +22,7 @@ public final class UtilsExamples {
     private final JsonUtils json;
     public UtilsExamples(JsonUtils json) { this.json = json; }
 
+
     public record Item(long id, String name) {}
     public String toJson(Item item) { return json.toJson(item); }
     public Item toDto(String source) { return json.fromJson(source, Item.class); }

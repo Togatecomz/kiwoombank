@@ -1,0 +1,122 @@
+<!-- 이벤트 상세 페이지 -->
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>키움저축은행</title>
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body class="subp loansp loans09p">
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<div class="bg_wrap">
+<nav th:replace="~{fragments/loans/lnb :: lnb_loans2}"></nav>
+			<section class="sec_wrap">
+			<div class="title1_wrap">
+				<h2><p>　</p>로딕 e-매일정산대출</h2>
+				<p>업력 3개월 이상, 다우페이 사용자를 대상으로 키움저축은행에서 최대 50억이내 한도를 부여하고, <br>매일 발생하는 정산 확정금의 일부를 최대 1년간 해당 한도 내에서 선지급 해 드리는 서비스입니다</p>
+			</div>
+			<section  class="sec_wrap">
+			<div class="title1_wrap">
+				<h2><p>　</p>주식담보대출plus</h2>
+				<p>주식을 담보로 대출 가능한 상품</p>
+			</div>
+
+			<section class="title3_wrap">
+				<ul class="title3_wrap2">
+					<li><span>주식담보대출plus</span> <a class="bg_color2" href="http://emo2.kiwoombank.com/" target="_blank">바로가기</a></li>
+				</ul>
+			</section>
+		</section >
+		<section class="cont1_wrap">
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>상품개요</h3>
+					<div>주식을 담보로 대출 가능한 상품입니다.</div>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>대상고객</h3>
+					<div>증권계좌평가금액이 100만원 이상인 계좌를 보유한 만 20세 이상의 개인 및 법인</div>
+					<span class="t_line2"></span>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>대출한도</h3>
+					<div>증권계좌평가금액의 최대 70%까지 (개인별 최대 8억원)</div>
+					<span class="t_line"></span>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>대출기간</h3>
+					<div>12개월 (최장 5년까지 연장가능)</div>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>대출금리</h3>
+					<div>연 8.9% (법인 대출은 별도 협의)</div>
+					<span class="t_line"></span>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>연체이자율</h3>
+					<div>약정금리 + 연 3.0%</div>
+
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>수수료율</h3>
+					<div>별도 수수료 없음</div>
+					<span class="t_line"></span>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>부대비용</h3>
+					<div>없음</div>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>인지비용</h3>
+					<div>5천만원 이하시 수입인지 비용 없음<Br>5천만원 초과시 대출금액별로 수입인지 비용이 차등 부과<Br>*인지비용은 고객과 저축은행이 50%씩 부담</div>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>이자부과시기 </h3>
+					<div>매월    </div>
+					<span class="t_line2"></span>
+				</li>
+			</ul>
+
+		</section>
+		<section class="cont2_wrap">
+			<h3>유의사항</h3>
+			<ul class="cont2_wrap3">
+				<li>위 내용은 당행의 여신 및 금리정책에 따라 변경될 수 있습니다.</li>
+				<li>대출심사시 대출에 필요한 서류가 요청 될 수 있고, 신용등급, 소득, 금융거래 상황 등 당사의 심사기준에 따라 심사결과는 달라지거나 거절될 수 있습니다.</li>
+				<li>대출금 연체시 연체이자가 부과되며 장기 연체 시에는 신용도 판단정보 등록 등의 불이익을 받을 수 있습니다. 또한 연체기간 5영업일 이상, 연체금액 10만원 이상의 '단기연체'가 발생하는 경우도 신용조회회사를 통해 금융회사간 연체정보가 공유되어 신용등급 하락, 신용카드 사용정지 등 금융거래 제한이 발생할 수 있습니다.</li>
+				<li>여신약정 이후 신용등급 상승, 연소득 증가, 재무상태 개선, 추가담보 제공 등 신용상태의 현저한 변경이 있는 경우 증빙자료를 첨부한 금리인하신청서를 당행에 제출하여 금리인하를 요구할 수 있습니다. (단, 평가결과에 따라서 금리인하가 거절될 수 있습니다)</li>
+				<li>기간 연장시점에 개인 신용등급 악화 및 개인 신상의 변경이 있는 경우 대출금의 일부 또는 전부가 회수될 수 있으며 연장이 불가할 수도 있습니다.</li>
+				<li>대출 만기일이 경과하거나 이자를 납입하여야 할 때부터 1개월간 지체한 때(연체 후 익월 해당일)에는 대출 잔액에 대하여 연체이자가 부과됩니다.</li>
+				<li>대출금의 만기시 기한 연장하는 경우에는 고객님의 신용등급 변화에 따라 금리가 하락 또는 상승될 수 있습니다.</li>
+				<li>대출금의 상환 또는 이자납입이 지연될 경우 연체이율이 적용되어 예금 등 기타채권과 상계나 법적절차등으로 재산상의 불이익을 당하실 수 있습니다.</li>
+				<li>기타 자세한 내용은 대출상담전화 또는 고객센터 1670-0077로 문의하시기 바랍니다.</li>
+                <li>대출상품 이용 시 귀하의 신용등급이 하락할 수 있습니다. 신용등급 하락으로 금융거래가 제약 될 수 있습니다.</li>
+			</ul>
+		</section>
+
+
+		<section class="cont4_wrap">
+			<div class="cont_t1" id="delibNo"></div>
+			<div class="support_wrap"><a href="https://113366.com/kiwoombank/" target="_blank">원격지원서비스바로가기</a></div>
+		</section>
+
+</div>
+<footer th:replace="~{fragments/footer :: siteFooter}"></footer>
+<script  th:inline="javascript">
+
+
+</script>
+</body>
+
+</html>

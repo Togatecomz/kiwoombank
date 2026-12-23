@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공지사항</title>
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body class="subp customerp customer01p">
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<div class="bg_wrap">
+
+<nav class="lnb_wrap">
+		<ul>
+			<li class="lnb_t1">고객센터</li>
+			<li class="lnb_t2"><button type="button" class="local-menu-toggle" aria-controls="local-menu-2" aria-expanded="false"><span id="lnbTitle">이벤트</span> <img src="/images/lnb_icon.png" alt="하위메뉴 더보기">
+				</button><div class="lnb_t2_wrap" id="local-menu-2">
+					<a href="/customer/customer01p">공지사항</a>
+					<a href="/customer/customer03p">서식자료실</a>
+					<a href="/customer/customer02p">이벤트</a>
+					<a href="/customer/customer04p">전자금융이용안내</a>
+					<a href="/customer/customer11p">개인정보정책</a>
+					<a href="/customer/customer16p">자주묻는질문</a>
+					<a href="/customer/customer18p">주소일괄변경서비스</a>
+					<a href="/customer/customer21p">고객의소리</a>
+				</div>
+			</li>
+		</ul>
+	</nav>
+
+
+		<section class="sec_wrap">
+			<div class="title1_wrap">
+				<h2>이벤트</h2>
+			</div>
+		</section>
+		<section class="cont1_wrap" id="bbs_list_section">
+			<div class="cont1_wrap1">
+				<span id="cont1_wrap1_page"></span>
+				<div class="search_wrap">
+					<form name="form1" id="form1" method="get" th:action="@{/support/event}">
+						<input type="hidden" name="crud" id="crud" value="">
+						<input type="hidden" name="bbsId" id="bbsId" value="">
+						<input type="hidden" name="nttId" id="nttId" value="0">
+						<input type="hidden" name="bbsTyCode" value="">
+						<input type="hidden" name="bbsAttrbCode" value="">
+						<input type="hidden" name="authFlag" value="">
+						<input name="pageIndex" id="pageIndex" type="hidden" value="1">
+						<input name="retPage" id="retPage" type="hidden" value="">
+
+					<select class="select" name="kubun" id="kubun">
+			           <option value="0" th:selected="${kubun==0}">제목</option>
+			           <option value="1" th:selected="${kubun==1}">내용</option>
+			           <option value="2" th:selected="${kubun==2}">제목+내용</option>
+					</select>
+					<div class="search_wrap2">
+						<input type="text" maxlength="20" name="keyword" id="kyeword" th:value="${keyword}" placeholder="검색어를 입력해주세요" autocomplete="off">
+						<input type="submit" name="reset"  value="검색">
+					</div>
+					</form>
+				</div>
+			</div>
+			<table class="bbs_list">
+					<colgroup>
+						<col width="9%">
+						<col width="*">
+						<col width="9%">
+						<col width="9%">
+						<col width="11%">
+						<col width="9%">
+					</colgroup>
+					<thead>
+						<tr>
+							<th>번호<span class="t_line"></span></th>
+							<th>제목<span class="t_line"></span></th>
+							<th>진행상태<span class="t_line"></span></th>
+							<th>첨부파일<span class="t_line"></span></th>
+							<th>등록일<span class="t_line"></span></th>
+							<th>조회수</th>
+						</tr>
+					</thead>
+						<tbody id="bbs_list_body">
+							<tr th:each="board : ${boards}" >
+								<td th:text="${board.nttId}">번호</td>
+								<td> <a th:href="@{/support/event/{id}(id=${board.nttId})}"
+									th:text="${board.nttSj}">제목</a></td>
+								<td th:text="${board.progYn}">진행상태</td>
+								<td th:text="${board.progYn}">첨부파일</td>
+								<td th:text="${board.regDate}">등록일</td>
+								<td th:text="${board.inqireCo}">조회수</td>
+							</tr>
+
+
+
+							<tr th:if="${#lists.isEmpty(boards)}">
+								<td colspan="6">등록된 게시물이 없습니다.</td>
+							</tr>
+
+
+
+						</tbody>
+				</table>
+
+			<div class="page_wrap" th:if="${page.totalPages > 1} "style="width: 714px;">
+				<a class="arrow_l" th:if="${page.page > 10}" th:href="@{/support/event(pageIndex=${page.page -10}, keyword=${keyword}, kubun=${kubun})}" >이전 10페이지</a>
+				<a class="arrow_l" th:if="${page.page > 1}" th:href="@{/support/event(pageIndex=${page.page -1}, keyword=${keyword}, kubun=${kubun})}">이전페이지</a>
+				<a th:each="pageNo : ${#numbers.sequence(1,page.totalPages)}"
+				   th:href="@{/support/event(pageIndex=${pageNo})}"
+				   th:classappend="${pageNo == page.page ? 'on' : ''}"
+				   th:text="${pageNo}"> </a>
+
+				<a class="arrow_r" th:if="${page.page < page.totalPages}"
+       								th:href="@{/support/event(pageIndex=${page.page + 1}, keyword=${keyword}, kubun=${kubun})}"  > 다음페이지</a>
+				<a class="arrow_r" th:if="${page.page +10 <= page.totalPages}"
+       								th:href="@{/support/event(pageIndex=${page.page + 10 <= page.totalPages}, keyword=${keyword}, kubun=${kubun})}">다음 10페이지</a>
+			</div>
+		</section>
+</div>
+<footer th:replace="~{fragments/footer :: siteFooter}"></footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<nav th:fragment="lnb_loans" class="lnb_wrap">
+		<ul>
+			<li class="lnb_t1">대출상품</li>
+			<li class="lnb_t2"><span id="lnbTitle"></span> <img src="../../images/lnb_icon.png" alt="하위메뉴 더보기">
+				<div class="lnb_t2_wrap">
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans01p.jsp">친구론(신용대출)</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans02p.jsp">담보대출상품</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans09p.jsp">주식대출상품</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans12p.jsp">햇살론</a>
+					<!--<a href="${pageContext.request.contextPath}/jsp/loans/loans13p.jsp">햇살플러스론</a>-->
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans14p.jsp">사잇돌2</a>
+					<!--a href="${pageContext.request.contextPath}/jsp/loans/loans15p.jsp">플러스론</a-->
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans16p.jsp">키움아파트선순위대출</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans24p.jsp">키움아파트후순위대출</a>
+					<!-- <a href="${pageContext.request.contextPath}/jsp/loans/loans17p.jsp">유치원대출</a> 2019.09.30 상품삭제 -->
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans21p.jsp">다세대연립주택담보대출</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans18p.jsp">RODIC 알파신용대출</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans19p.jsp">임대플러스론</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans22p.jsp">공공임대(신용대출)</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans23p.jsp">k오토론</a>
+
+					<!-- // 2020.03.31 추가 -->
+					<a href="/jsp/loans/loans25p.jsp">키움중금리직장인신용대출</a>
+					<a href="/jsp/loans/loans26p.jsp">키움직장인신용대출</a>
+					<!-- 2020.03.31 추가 // -->
+
+				</div>
+			</li>
+		</ul>
+	</nav>
+
+	<nav class="lnb_wrap" th:fragment="lnb_loans2">
+		<ul>
+			<li class="lnb_t1">대출상품</li>
+			<li class="lnb_t2">주식대출상품<img src="../../images/lnb_icon.png" alt="하위메뉴 더보기">
+				<div class="lnb_t2_wrap">
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans01p.jsp">친구론(신용대출)</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans02p.jsp">담보대출상품</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans09p.jsp">주식대출상품</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans12p.jsp">햇살론</a>
+					<!--<a href="${pageContext.request.contextPath}/jsp/loans/loans13p.jsp">햇살플러스론</a>-->
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans14p.jsp">사잇돌2</a>
+					<!--a href="${pageContext.request.contextPath}/jsp/loans/loans15p.jsp">플러스론</a-->
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans16p.jsp">키움아파트선순위대출</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans24p.jsp">키움아파트후순위대출</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans21p.jsp">다세대연립주택담보대출</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans18p.jsp">RODIC 알파신용대출</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans19p.jsp">임대플러스론</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans22p.jsp">공공임대(신용대출)</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans23p.jsp">k-오토론</a>
+				</div>
+			</li>
+			<li class="lnb_t3"><span id="lnbTitle"></span> <img src="../../images/lnb_icon.png" alt="하위메뉴 더보기">
+				<div class="lnb_t3_wrap">
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans09p.jsp">주식담보대출plus</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans10p.jsp">주식매입자금대출(키워드림론)</a>
+					<a href="${pageContext.request.contextPath}/jsp/loans/loans11p.jsp">펀드담보대출plus</a>
+				</div>
+			</li>
+		</ul>
+	</nav>
+
+
+</html>

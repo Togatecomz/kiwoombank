@@ -1,0 +1,151 @@
+<!-- 이벤트 상세 페이지 -->
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>키움저축은행</title>
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body class="subp loansp loans06p">
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<div class="bg_wrap">
+<nav th:replace="~{fragments/loans/lnb :: lnb_loans}"></nav>
+<section  class="sec_wrap">
+			<div class="title1_wrap">
+				<h2><p>　</p>어린이집대출</h2>
+				<p>어린이집을 운영하는 대표자가 사업자금용도로<Br>대출을 받으실 수 있는 상품</p>
+			</div>
+			<section class="title2_wrap">
+				<ul class="title2_wrap2">
+					<li class="title2_row title2_row1">
+						<h3>대상고객</h3>
+						<p>어린이집 운영<Br>대표자</p>
+					</li>
+					<li class="title2_row title2_row2">
+						<h3>대출한도</h3>
+						<p>담보감정가의 <br>최대 95%이내</p>
+					</li>
+					<li class="title2_row title2_row3">
+						<h3>대출금리</h3>
+						<p>최저 연 6.9% ~ 최고 연 8.9%<br>(신용등급에 따라 차등적용)</p>
+					</li>
+				</ul>
+			</section>
+			<section class="title3_wrap">
+				<ul class="title3_wrap2">
+					<li>상품공시 <a class="bg_color2" href="${pageContext.request.contextPath}/jsp/product/product03p.jsp">바로가기</a></li>
+				</ul>
+			</section>
+		</section >
+		<section class="cont1_wrap">
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>상품개요</h3>
+					<div>어린이집을 운영하는 대표자를 대상으로 담보 감정가의 최대 95% 까지 사업자금 용도로 대출상품입니다.</div>
+					<span class="t_line"></span>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>대상고객</h3>
+					<div>어린이집을 운영하는 대표자</div>
+
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>대출한도</h3>
+					<div>담보감정가의 최대 95%이내</div>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>대출기간<br></h3>
+					<div>5년이내</div>
+					<span class="t_line2"></span>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>상환방법</h3>
+					<div>만기일시상환<br>원리금균등분할상환</div>
+
+				</li>
+                <li class="cont1_row cont1_row3">
+					<h3>대출금리</h3>
+					<div>최저 연 6.9% ~ 최고 연 8.9%<br>(신용등급에 따라 차등적용)</div>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>연체이자율</h3>
+					<div>약정금리 + 연 3.0%</div>
+
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>수수료율</h3>
+					<div>기간(3년 이내) 수수료율(2%) 적용<Br>중도상환수수료 : 중도상환금액 x 수수료율 / 기간 x 잔여일수</div>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>부대비용</h3>
+					<div>은행부담 : 근저당 설정비용<br>
+					고객부담 : 근저당 해지비용 및 국민주택채권 매입할인 비용 등</div>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>인지비용</h3>
+					<div>5천만원 이하시 수입인지 비용 없음<br>5천만원 초과시 대출금액별로 수입인지 비용이 차등 부과<br>*인지비용은 고객과 저축은행이 50%씩 부담</div>
+					<span class="t_line"></span>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>대출상담전화</h3>
+					<div>032-650-5226</div>
+
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>이자부과시기 </h3>
+					<div>매월 후취    </div>
+					<span class="t_line2"></span>
+				</li>
+<!--
+				<li class="cont1_row cont1_row3">
+					<h3>대출상담전화</h3>
+					<div>032-650-5242</div>
+				</li>
+-->
+			</ul>
+
+
+		</section>
+		<section class="cont2_wrap">
+			<h3>유의사항</h3>
+			<ul class="cont2_wrap3">
+				<li>위 내용은 당행의 여신 및 금리정책에 따라 변경될 수 있습니다.</li>
+				<li>대출심사시 대출에 필요한 서류가 요청 될 수 있고, 신용등급, 소득, 금융거래 상황 등 당사의 심사기준에 따라 심사결과는 달라지거나 거절될 수 있습니다.</li>
+				<li>대출금 연체 시 연체이자가 부과되며 장기 연체 시에는 신용도 판단정보 등록 등의 불이익을 받을 수 있습니다. 또한 연체기간 5영업일 이상, 연체금액 10만원 이상의 '단기연체'가 발생하는 경우도 신용조회회사를 통해 금융회사간 연체정보가 공유되어 신용등급 하락, 신용카드 사용정지 등 금융거래 제한이 발생할 수 있습니다.</li>
+				<li>여신약정 이후 신용등급 상승, 연소득 증가, 재무상태 개선, 추가담보 제공 등 신용상태의 현저한 변경이 있는 경우 증빙자료를 첨부한 금리인하신청서를 당행에 제출하여 금리인하를 요구할 수 있습니다. (단, 평가결과에 따라서 금리인하가 거절될 수 있습니다)</li>
+				<li>기간 연장시점에 개인 신용등급 악화 및 개인 신상의 변경이 있는 경우 대출금의 일부 또는 전부가 회수될 수 있으며 연장이 불가할 수도 있습니다.</li>
+				<li>대출 만기일이 경과하거나 이자를 납입하여야 할 때부터 1개월간 지체한 때(연체 후 익월 해당일)에는 대출 잔액에 대하여 연체이자가 부과됩니다.</li>
+				<li>대출금의 만기 시 기한 연장하는 경우에는 고객님의 신용등급 변화에 따라 금리가 하락 또는 상승될 수 있습니다.</li>
+				<li>대출금의 상환 또는 이자납입이 지연될 경우 연체이율이 적용되어 예금 등 기타채권과 상계나 법적절차등으로 재산상의 불이익을 당하실 수 있습니다.</li>
+				<li>기타 자세한 내용은 대출상담전화 또는 고객센터 1670-0077로 문의하시기 바랍니다.</li>
+                <li>대출상품 이용 시 귀하의 신용등급이 하락할 수 있습니다. 신용등급 하락으로 금융거래가 제약 될 수 있습니다.</li>
+			</ul>
+		</section>
+
+
+		<section class="cont4_wrap">
+			<div class="cont_t1" id="delibNo"></div>
+		</section>
+
+</div>
+<footer th:replace="~{fragments/footer :: siteFooter}"></footer>
+<script  th:inline="javascript">
+
+
+</script>
+</body>
+
+</html>

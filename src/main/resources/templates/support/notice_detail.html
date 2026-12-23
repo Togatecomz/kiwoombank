@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공지사항</title>
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body class="subp customerp customer01p">
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+	<div class="bg_wrap">
+
+	<nav class="lnb_wrap">
+		<ul>
+			<li class="lnb_t1">고객센터</li>
+			<li class="lnb_t2"><span id="lnbTitle">공지사항</span> <img src="../../images/lnb_icon.png" alt="하위메뉴 더보기">
+				<div class="lnb_t2_wrap" style="display: none; height: 368px; padding-top: 0px; margin-top: 0px; padding-bottom: 0px; margin-bottom: 0px;">
+					<a href="@{/support/customer01p.jsp">공지사항</a>
+					<a href="/jsp/customer/customer03p.jsp">서식자료실</a>
+					<a href="/jsp/customer/customer02p.jsp">이벤트</a>
+					<a href="/jsp/customer/customer04p.jsp">전자금융이용안내</a>
+					<a href="/jsp/customer/customer11p.jsp">개인정보정책</a>
+					<a href="/jsp/customer/customer16p.jsp">자주묻는질문</a>
+					<a href="/jsp/customer/customer18p.jsp">주소일괄변경서비스</a>
+					<a href="/jsp/customer/customer21p.jsp">고객의소리</a>
+				</div>
+			</li>
+		</ul>
+	</nav>
+
+		<section class="sec_wrap">
+			<div class="title1_wrap">
+				 <h2 th:text="${notice.title}" ><p>　</p>공지사항</h2>
+
+				<p th:text="${notice.content}" ></p>　
+
+				<a  th:each="fileName : ${notice.hasAcctachment}"
+					th:href="@{/support/notice-file/{fileName}(fileName=${fileName})}"
+					th:text="${fileName}"
+					download>첨부</a>
+			</div>
+		</section>
+		<div class="cont1_wrap">
+    <p>
+        이전글
+        <a th:if="${sides.prev != null}"
+           th:href="@{/support/notice/{id}(id=${sides.prev.id}, keyword=${keyword}, pageIndex=${pageIndex}, kubun=${kubun})}"
+           th:text="${sides.prev.title}">이전글 제목</a>
+        <span th:if="${sides.prev == null}">이전글이 없습니다.</span>
+    </p>
+    <p>
+        다음글
+        <a th:if="${sides.next != null}"
+           th:href="@{/support/notice/{id}(id=${sides.next.id}, keyword=${keyword}, pageIndex=${pageIndex}, kubun=${kubun})}"
+           th:text="${sides.next.title}">다음글 제목</a>
+        <span th:if="${sides.next == null}">다음글이 없습니다.</span>
+    </p>
+</div>
+		<a th:href="@{/support/notice(keyword=${keyword}, pageIndex=${pageIndex},kubun=${kubun})}">목록</a>
+
+</div>
+<footer th:replace="~{fragments/footer :: siteFooter}"></footer>
+</body>
+</html>

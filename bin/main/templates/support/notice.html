@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공지사항</title>
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <style>
+    .faq-page,
+    .faq-page > main {
+      padding: clamp(1rem, 4vw, 2rem);
+    }
+
+    .faq-page h1 {
+      margin: 0 0 1.5rem;
+    }
+
+    .faq-list {
+      border-top: 1px solid #d9e2ee;
+    }
+
+    .faq-list details {
+      border-bottom: 1px solid #d9e2ee;
+    }
+
+    .faq-list details[open] {
+      background: #f4f7fb;
+    }
+
+    .faq-list summary {
+      padding: 1rem .75rem;
+      color: #245aa0;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .faq-list summary:focus-visible {
+      outline: 2px solid #245aa0;
+      outline-offset: -2px;
+    }
+
+    .faq-answer {
+      margin: 0;
+      padding: 0 .75rem 1rem;
+      color: #334155;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body class="subp customerp customer01p">
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+	<div class="bg_wrap">
+
+	<nav class="lnb_wrap">
+		<ul>
+			<li class="lnb_t1">고객센터</li>
+			<li class="lnb_t2"><span id="lnbTitle">공지사항</span> <img src="../../images/lnb_icon.png" alt="하위메뉴 더보기">
+				<div class="lnb_t2_wrap" style="display: none; height: 368px; padding-top: 0px; margin-top: 0px; padding-bottom: 0px; margin-bottom: 0px;">
+					<a href="/jsp/customer/customer01p.jsp">공지사항</a>
+					<a href="/jsp/customer/customer03p.jsp">서식자료실</a>
+					<a href="/jsp/customer/customer02p.jsp">이벤트</a>
+					<a href="/jsp/customer/customer04p.jsp">전자금융이용안내</a>
+					<a href="/jsp/customer/customer11p.jsp">개인정보정책</a>
+					<a href="/jsp/customer/customer16p.jsp">자주묻는질문</a>
+					<a href="/jsp/customer/customer18p.jsp">주소일괄변경서비스</a>
+					<a href="/jsp/customer/customer21p.jsp">고객의소리</a>
+				</div>
+			</li>
+		</ul>
+	</nav>
+
+		<section class="sec_wrap">
+			<div class="title1_wrap">
+				<h2><p>　</p>공지사항</h2>
+			</div>
+		</section>
+		<section class="cont1_wrap" id="bbs_list_section">
+			<div class="cont1_wrap1"><span id="cont1_wrap1_page"></span>
+				<div class="search_wrap">
+					<form name="form1" id="form1" method="get" th:action="@{/support/notice}">
+						<input type="hidden" name="crud" id="crud" value="">
+						<input type="hidden" name="bbsId" id="bbsId" value="BBSMSTR_AAAAAAAAAAAA">
+						<input type="hidden" name="nttId" id="nttId" value="0">
+						<input type="hidden" name="bbsTyCode" value="">
+						<input type="hidden" name="bbsAttrbCode" value="">
+						<input type="hidden" name="authFlag" value="">
+						<input name="pageIndex" id="pageIndex" type="hidden" value="1">
+					<select class="select" name="kubun" id="kubun">
+			           <option value="0" th:selected="${kubun==0}">제목</option>
+			           <option value="1" th:selected="${kubun==1}">내용</option>
+			           <option value="2" th:selected="${kubun==2}">제목+내용</option>
+					</select>
+					<div class="search_wrap2">
+						<input type="text" maxlength="20" name="keyword" id="searchWrd" th:value="${keyword}" placeholder="검색어를 입력해주세요" autocomplete="off">
+						<button type="submit">검색</button>
+						<!-- <input type="image" name="reset" onclick="fnSearch('1');return false;" src="/images/sub_search.png" value=""> -->
+					</div>
+
+						<input type="hidden" name="retPage" id="retPage" value="">
+					</form>
+				</div>
+			</div>
+			<table class="bbs_list">
+					<colgroup>
+						<col width="9%">
+						<col width="*">
+						<col width="9%">
+						<col width="11%">
+						<col width="9%">
+					</colgroup>
+					<thead>
+						<tr>
+							<th>번호<span class="t_line"></span></th>
+							<th>제목<span class="t_line"></span></th>
+							<th>첨부파일<span class="t_line"></span></th>
+							<th>등록일<span class="t_line"></span></th>
+							<th>조회수</th>
+						</tr>
+					</thead>
+					<tbody id="bbs_list_body" >
+						<tr th:each="notice : ${notices}">
+							<td th:text="${notice.number}">번호</td>
+							<td >
+								<a th:href="@{/support/notice/{id}(id=${notice.id}, keyword=${keyword}, pageIndex=${noticePage.page}, kubun=${kubun})}" th:text="${notice.title}">제목</a>
+							</td>
+								<!-- <td th:text="ㅇㅇ" ></td> -->
+  							<td th:text="${#lists.isEmpty(notice.hasAcctachment)? '-' : '첨부'}">첨부</td>
+ 							<td th:text="${notice.registDate}">등록일</td>
+							<td th:text="${notice.viewCount}">조회수</td>
+						</tr>
+
+						<tr th:if="${#lists.isEmpty(notices)}">
+							<td colspan="5">
+							등록된 게시물이 없습니다.
+							</td>
+						</tr>
+
+
+
+					</tbody>
+				</table>
+
+			<div class="page_wrap" th:if="${noticePage.totalElements > 0}"style="width: 510px;">
+				<a th:each="pageNo : ${#numbers.sequence(1, noticePage.totalPages)}"
+					th:href="@{/support/notice(keyword=${keyword}, pageIndex=${pageNo} , kubun=${kubun})}"
+					th:classappend="${pageNo == noticePage.page ? 'on' : ''}"
+					th:text="${pageNo}"> 1</a>
+
+			</div>
+		</section>
+
+
+
+		<section class="cont1_wrap" id="bbs_view_section" style="display:none;">
+			<table class="bbs_view">
+				<colgroup>
+					<col width="10%">
+					<col width="60%">
+					<col width="6%">
+					<col width="6%">
+					<col width="8%">
+					<col width="10%">
+				</colgroup>
+				<thead id="thead">
+					<tr>
+						<th colspan="6"></th>
+					</tr>
+					<tr>
+						<th>첨부파일 <span class="t_line"></span></th>
+						<td class="text_l">
+
+							 <span class="t_line"></span>
+						</td>
+						<th>조회 <span class="t_line"></span></th>
+						<td><span class="t_line"></span></td>
+						<th>등록일<span class="t_line"></span></th>
+						<td></td>
+					</tr>
+				</thead>
+				<tbody id="tbody">
+					<tr>
+						<td colspan="100%" class="table_docu">
+							<div>
+
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td>이전글▲<span class="t_line"></span></td>
+						<td colspan="5">
+								이전글이 없습니다
+
+						</td>
+					</tr>
+					<tr>
+						<td>다음글▼<span class="t_line"></span></td>
+						<td colspan="5">
+								다음글이 없습니다
+
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="btn_wrap">
+				<a href="#" onclick="$('#bbs_view_section').hide();$('#bbs_list_section').show();$('html,body').scrollTop(0);"> 목록 </a>
+			</div>
+		</section>
+</div>
+<footer th:replace="~{fragments/footer :: siteFooter}"></footer>
+</body>
+</html>

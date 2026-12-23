@@ -1,6 +1,7 @@
 package com.kiwoombank.web.business.sample.code;
 
 import com.togate.framework.core.code.ResponseCode;
+import com.togate.framework.utils.json.JsonUtils;
 
 /**
  * 프로젝트가 소유하는 업무 응답 코드 ENUM입니다. 외부 계약은 명시적 code 문자열을 사용합니다.
@@ -25,6 +26,7 @@ public enum SampleResponseCode implements ResponseCode {
         this.code = code;
         this.message = message;
         this.status = status;
+
     }
 
     /**

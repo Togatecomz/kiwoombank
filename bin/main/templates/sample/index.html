@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${@environment.getProperty('spring.application.name')}">Togate</title>
+  <link rel="stylesheet" th:href="@{/css/togate.css}">
+</head>
+<body>
+<main>
+  <h1>Togate Thymeleaf</h1>
+  <p th:text="${message}">Hello Togate</p>
+  <form th:action="@{/sample/create}" th:object="${sampleForm}" method="post">
+    <label for="name">이름</label>
+    <input id="name" type="text" th:field="*{name}" maxlength="100" autocomplete="name">
+    <p class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">입력값을 확인하세요.</p>
+    <button type="submit">인사하기</button>
+  </form>
+  <nav aria-label="샘플 링크">
+  	<a th:href="@{/support/faq}" > 고객센터</a>
+    <a th:href="@{/api/sample}">REST API</a>
+    <a th:href="@{/sample/body}">Controller JSON</a>
+    <a th:href="@{/sample/error}">오류 화면 예제</a>
+  </nav>
+</main>
+</body>
+</html>

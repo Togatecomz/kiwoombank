@@ -1,0 +1,105 @@
+<!-- 이벤트 상세 페이지 -->
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공지사항</title>
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body class="subp customerp customer01p">
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<div class="bg_wrap">
+<nav th:replace="~{fragments/lnb :: lnb_customer}"></nav>
+
+		<section  class="sec_wrap">
+			<div class="title1_wrap">
+				<h2>이벤트</h2>
+			</div>
+		</section >
+		<section class="cont1_wrap">
+			<form id="form1" name="form1" method="post" >
+					<input type="hidden" name="pageIndex" id="pageIndex" value="1"/>
+					<!-- 첨부파일 삭제후 돌아올 controller -->
+					<input type="hidden" name="returnUrl" value="<c:url value='/'/>manage/noticeManage.do?bbsId=${boardVO.bbsId}"/>
+
+					<input type="hidden" name="bbsId" id="bbsId" value="<c:out value='${boardVO.bbsId}'/>" />
+					<input type="hidden" name="nttId" id="nttId" value="<c:out value='${result.nttId}'/>" />
+
+					<input type="hidden" name="bbsAttrbCode" value="<c:out value='${bdMstr.bbsAttrbCode}'/>" />
+					<input type="hidden" name="bbsTyCode" value="<c:out value='${bdMstr.bbsTyCode}'/>" />
+					<input type="hidden" name="replyPosblAt" value="<c:out value='${bdMstr.replyPosblAt}'/>" />
+					<input type="hidden" name="fileAtchPosblAt" value="<c:out value='${bdMstr.fileAtchPosblAt}'/>" />
+					<input type="hidden" name="posblAtchFileNumber" value="0" />
+					<input type="hidden" name="posblAtchFileSize" value="0" />
+					<input type="hidden" name="tmplatId" value="<c:out value='${bdMstr.tmplatId}'/>" />
+					<input type="hidden" name="searchCnd" id="searchCnd" value="${map.searchCnd}"/>
+					<input type="hidden" name="searchWrd" id="searchWrd" value="${map.searchWrd}"/>
+								<input name="retPage" id="retPage" type="hidden" value="<c:out value='${map.retPage}'/>"/>
+
+			</form>
+
+			<table class="bbs_view">
+				<colgroup>
+					<col width="10%">
+					<col width="60%">
+					<col width="6%">
+					<col width="6%">
+					<col width="8%">
+					<col width="10%">
+				</colgroup>
+				<thead id="thead">
+					<tr>
+						<th colspan="6" th:text="${result.nttSj}">제목</th>
+					</tr>
+					<tr>
+						<th>첨부파일 <span class="t_line"> </span></th>
+						<td class="text_l">
+                            <div th:each="file : ${attachments}">
+				              <a th:href="@{${file.url}}" th:text="${file.name}" download>첨부파일</a>
+				            </div>
+				            <span th:if="${#lists.isEmpty(attachments)}">-</span>
+							<span class="t_line"></span>
+						</td>
+						<th>조회 <span class="t_line" ></span></th>
+						<td th:text="${result.inqireCo}"><span class="t_line"></span></td>
+						<th>등록일<span class="t_line"></span></th>
+						<td th:text="${result.regDate}">등록일</td>
+					</tr>
+				</thead>
+				<tbody id="tbody">
+					<tr>
+						<td colspan="100%" class="table_docu">
+							  <div style="white-space: pre-wrap" th:text="${result.nttCon}">본문</div>
+						</td>
+					</tr>
+					<tr>
+						<td>이전글▲<span class="t_line"></span></td>
+						<td colspan="5">
+							 <a th:if="${prev != null}"
+				                th:href="@{/support/event/{id}(id=${prev.nttId}, pageIndex=${pageIndex})}"
+				                th:text="${prev.nttSj}">이전글 제목</a>
+				            <span th:if="${prev == null}">이전글이 없습니다</span>
+						</td>
+					</tr>
+					<tr>
+						<td>다음글▼<span class="t_line"></span></td>
+						 <td colspan="5">
+				            <a th:if="${next != null}"
+				               th:href="@{/support/event/{id}(id=${next.nttId}, pageIndex=${pageIndex})}"
+				               th:text="${next.nttSj}">다음글 제목</a>
+				            <span th:if="${next == null}">다음글이 없습니다</span>
+				         </td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="btn_wrap">
+				 <a th:href="@{/support/event(keyword=${keyword}, pageIndex=${pageIndex},kubun=${kubun})}">목록</a>
+			</div>
+		</section>
+</div>
+<footer th:replace="~{fragments/footer :: siteFooter}"></footer>
+</body>
+</html>

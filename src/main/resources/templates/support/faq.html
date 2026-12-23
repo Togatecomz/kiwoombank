@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>예금상품 FAQ</title>
+  <link rel="stylesheet" th:href="@{/css/togate.css}">
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <style>
+    .faq-page,
+    .faq-page > main {
+      padding: clamp(1rem, 4vw, 2rem);
+    }
+
+    .faq-page h1 {
+      margin: 0 0 1.5rem;
+    }
+
+    .faq-list {
+      border-top: 1px solid #d9e2ee;
+    }
+
+    .faq-list details {
+      border-bottom: 1px solid #d9e2ee;
+    }
+
+    .faq-list details[open] {
+      background: #f4f7fb;
+    }
+
+    .faq-list summary {
+      padding: 1rem .75rem;
+      color: #245aa0;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .faq-list summary:focus-visible {
+      outline: 2px solid #245aa0;
+      outline-offset: -2px;
+    }
+
+    .faq-answer {
+      margin: 0;
+      padding: 0 .75rem 1rem;
+      color: #334155;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body class="faq-page">
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<main>
+
+  <h1>예금상품 FAQ</h1>
+  <section class="faq-list" aria-label="예금상품 자주 묻는 질문">
+    <th:block th:if="${faqs == null}">
+      <details name="deposit-faq">
+        <summary>통장 개설 시 필요한 서류는?</summary>
+        <p class="faq-answer">방문하실 영업점에 계좌 개설에 필요한 서류를 미리 문의해 주세요.</p>
+      </details>
+      <details name="deposit-faq">
+        <summary>통장 연장 시 필요한 서류는?</summary>
+        <p class="faq-answer">만기 연장 가능 여부와 준비 서류는 가입하신 상품을 확인한 뒤 영업점에 문의해 주세요.</p>
+      </details>
+    </th:block>
+
+    <details name="deposit-faq" th:each="faq : ${faqs}">
+      <summary th:text="${faq.question}">질문</summary>
+      <p class="faq-answer" th:text="${faq.answer}">답변</p>
+    </details>
+
+    <p th:if="${faqs != null and #lists.isEmpty(faqs)}">등록된 질문이 없습니다.</p>
+  </section>
+</main>
+<footer th:replace="~{fragments/footer :: siteFooter}"></footer>
+</body>
+</html>

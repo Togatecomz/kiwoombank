@@ -185,7 +185,7 @@ spring:
       enabled: false
 server:
   # SERVER_PORT 미설정 시 HTTP 8080입니다. 운영 서비스 포트를 지정하고 0은 테스트용 임시 포트로만 사용합니다.
-  port: ${SERVER_PORT:8081}
+  port: ${SERVER_PORT:8066}
 logging:
   level:
     # 전체 라이브러리 기본 로그 수준입니다. INFO 기본이며 OFF/ERROR/WARN/INFO/DEBUG/TRACE를 사용합니다.

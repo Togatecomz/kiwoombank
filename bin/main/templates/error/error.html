@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>요청 처리 오류</title>
+  <link rel="stylesheet" th:href="@{/css/togate.css}">
+</head>
+<body>
+<main>
+  <h1>요청을 처리하지 못했습니다.</h1>
+  <p th:text="${error.message}">잠시 후 다시 시도해 주세요.</p>
+  <dl>
+    <dt>오류 코드</dt><dd th:text="${error.code}"></dd>
+    <dt>요청 ID</dt><dd th:text="${error.requestId}"></dd>
+  </dl>
+  <a th:href="@{/sample}">샘플 화면으로 이동</a>
+</main>
+</body>
+</html>

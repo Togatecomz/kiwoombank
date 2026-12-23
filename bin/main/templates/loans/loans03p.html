@@ -1,0 +1,130 @@
+<!-- 이벤트 상세 페이지 -->
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>키움저축은행</title>
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body class="subp loansp loans03p">
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<div class="bg_wrap">
+<nav th:replace="~{fragments/loans/lnb :: lnb_loans}"></nav>
+<section  class="sec_wrap">
+			<div class="title1_wrap">
+				<h2><p>　</p>예적금담보대출</h2>
+				<p>예적금 가입자가 납입한 금액내에서 담보로 대출을 받으실 수 있는 상품</p>
+			</div>
+			<section class="title2_wrap">
+				<ul class="title2_wrap2">
+					<li class="title2_row title2_row1">
+						<h3>대상고객</h3>
+						<p>당행 예적금<Br>보유고객</p>
+					</li>
+					<li class="title2_row title2_row2">
+						<h3>대출한도</h3>
+						<p>담보 예적금의<Br> 최대 90%</p>
+					</li>
+					<li class="title2_row title2_row3">
+						<h3>대출금리</h3>
+						<p>담보 예적금 금리<br> +1.0%</p>
+					</li>
+				</ul>
+			</section>
+			<section class="title3_wrap">
+				<ul class="title3_wrap2">
+					<li>상품공시 <a class="bg_color2" th:href="@{/product/product03p}">바로가기</a></li>
+				</ul>
+			</section>
+		</section >
+		<section class="cont1_wrap">
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>상품개요</h3>
+					<div>당행의 정기예금과 적금을 담보로 한 대출상품</div>
+					<span class="t_line"></span>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>대상고객</h3>
+					<div>당행 예적금 보유고객</div>
+
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>대출한도</h3>
+					<div>담보 예적금의 90%까지</div>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>대출기간</h3>
+					<div>예적금 만기일 이내</div>
+					<span class="t_line2"></span>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>대출금리</h3>
+					<div>담보 예적금 금리 + 1.0%</div>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>연체이자율</h3>
+					<div>담보 예적금 금리 + 1.0% </div>
+					<span class="t_line2"></span>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>수수료율</h3>
+					<div>없음</div>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>부대비용</h3>
+					<div>없음</div>
+					<span class="t_line2"></span>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>인지비용</h3>
+					<div>인지세(인지세법에서 정한 금액의 50%)</div>
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>이자부과시기 </h3>
+					<div>매월 후취 (대출해당일 또는 응당일 부과) </div>
+					<span class="t_line2"></span>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row1">
+					<h3>상환방식</h3>
+					<div>만기일시상환</div>
+				</li>
+			</ul>
+
+		</section>
+		<section class="cont2_wrap">
+			<h3>유의사항</h3>
+			<ul class="cont2_wrap3">
+				<li>위 내용은 당행의 여신 및 금리정책에 따라 변경될 수 있습니다.</li>
+				<li>기타 자세한 내용은 고객센터 1670-0077로 문의하시기 바랍니다.</li>
+				<li>대출상품 이용시 귀하의 신용등급이 하락할 수 있습니다. 신용등급 하락으로 금융거래가 제약될 수 있습니다.</li>
+			</ul>
+		</section>
+
+
+		<section class="cont4_wrap">
+			<div class="cont_t1" id="delibNo"></div>
+		</section>
+
+</div>
+<footer th:replace="~{fragments/footer :: siteFooter}"></footer>
+<script  th:inline="javascript">
+
+
+</script>
+</body>
+
+</html>

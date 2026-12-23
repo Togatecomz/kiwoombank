@@ -1,0 +1,59 @@
+# 운영: 요청·업무 실행·SQL 메타데이터를 남기고 본문·인증 헤더·쿼리 값·SQL 원문/바인딩 값은 수집하지 않습니다.
+logging:
+  config: classpath:log4j2-prod.xml
+  level:
+    com.kiwoombank.web: INFO
+    togate.execution: INFO
+    togate.sql: INFO
+    togate.method: INFO
+    org.hibernate.SQL: 'OFF'
+    org.hibernate.orm.jdbc.bind: 'OFF'
+    org.hibernate.orm.jdbc.extract: 'OFF'
+    org.hibernate.type.descriptor.sql: 'OFF'
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: 'OFF'
+    org.hibernate.orm.jdbc.error: 'OFF'
+    org.springframework.jdbc.core: INFO
+    # 원문 URI 대신 공통 HTTP 로그의 [unmatched]·404·requestId로 추적합니다.
+    org.springframework.web.servlet.PageNotFound: 'OFF'
+    org.apache.ibatis: INFO
+    org.mybatis: INFO
+    com.kiwoombank.web.business.sample.mapper: INFO
+  file:
+    name: ${LOG_FILE:./logs/kiwoombank.log}
+  structured:
+    format:
+      file: logstash
+togate:
+  core:
+    exception:
+      # Throwable 메시지는 수집하지 않고 오류 유형·스택 프레임·요청 ID로 추적합니다.
+      include-message: false
+    logging:
+      file:
+        # 일별 또는 10MB 롤링. <LOG_FILE>.archive의 오래된 파일을 롤링 시 정리합니다.
+        max-file-size: 10MB
+        max-history: 30d
+        total-size-cap: 2GB
+      http:
+        query-mode: none
+        path-mode: route
+      sql:
+        detail-mode: none
+# 모든 DB 선택의 dev/prod 접속 설정입니다. 로컬 예시 URL·계정으로 잘못 연결하지 않도록 기본값을 두지 않습니다.
+spring:
+  datasource:
+    # DB_URL 필수입니다. 선택한 H2/PostgreSQL/MySQL/Oracle 드라이버와 일치하는 JDBC URL을 주입합니다.
+    url: ${DB_URL}
+    # DB_USERNAME 필수입니다. 스키마 변경 권한과 업무 실행 권한을 분리하는 회사 DB 정책을 적용합니다.
+    username: ${DB_USERNAME}
+    # DB_PASSWORD 필수입니다. 배포 도구·비밀 저장소로 전달하고 로그·저장소에 남기지 않습니다.
+    password: ${DB_PASSWORD}
+
+# 실행 예시: java -jar app.jar --togate.mode=prod
+# 환경변수 예시: LOG_FILE=C:/ServiceLogs/kiwoombank/application.log
+# 실제 감사 요구사항의 보관 기간·접근 권한·외부 수집 정책은 운영 환경에서 별도로 적용합니다.
+
+# 설정·사용 예시 (아래 주석은 실행 설정이 아닙니다.)
+# Oracle URL 예시: jdbc:oracle:thin:@//db.example.internal:1521/ORCLPDB1
+# PostgreSQL URL 예시: jdbc:postgresql://db.example.internal:5432/orders
+# 이 파일은 운영 스키마를 자동 생성하거나 기존 데이터를 변경하지 않습니다.

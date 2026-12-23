@@ -12,9 +12,22 @@ FE는 `.togate-project.properties`에 기록되어 유지보수와 업그레이�
 
 선택한 SDK 라이브러리는 `lib/`, core와 선택한 Utils 라이브러리는 `libs/`에 복사합니다. 소스 JAR는 IDE 참고용이며 실행 클래스 경로에는 추가하지 않습니다. 라이브러리와 같은 릴리스의 생성 설정·의존성 잠금·준비 캐시를 함께 유지합니다.
 
+## Windows에서 클론 후 첫 빌드
+
+Gradle 배포 ZIP과 의존성 캐시는 Git에서 제외됩니다. 첫 빌드에는 프로젝트와 같은 릴리스의 **Togate STS 0.7.1** 또는 해당 오프라인 runtime이 필요합니다. STS로 가져오기 전에 클론한 폴더에서 PowerShell로 실행합니다.
+
+```powershell
+# 바탕 화면의 togate-sts를 사용하면 경로 설정을 생략합니다.
+# 다른 위치에 설치했다면 아래 줄의 주석을 풀고 실제 경로를 지정합니다.
+# $env:TOGATE_RUNTIME = 'D:\tools\togate-sts\dropins\togate\runtime'
+.\build.cmd clean build
+```
+
+`build.cmd`는 `TOGATE_RUNTIME`이 없으면 `%USERPROFILE%\Desktop\togate-sts\dropins\togate\runtime`을 찾습니다. 이 폴더에는 `togate-starter-0.7.1.jar`, `gradle/gradle-9.9.2-bin.zip`, `gradle-user-home`이 있어야 합니다. ZIP이나 의존성 캐시 폴더가 없으면 `--bootstrap`으로 프로젝트에 복구하고 JDK와 STS 설정을 기록합니다. 이후 빌드는 준비된 파일을 재사용합니다. `gradlew.bat`을 직접 실행하면 이 복구 단계를 건너뜁니다.
+
 ## 오프라인 빌드
 
-Windows의 `build.cmd`는 `TOGATE_JAVA_HOME`을 우선 사용하며, 명시한 경로가 잘못되면 오류로 종료합니다. `TOGATE_JAVA_HOME`이 비어 있을 때는 `JAVA_HOME`을 사용하고, 그 값이 비어 있거나 잘못됐으면 `.togate/java-home.txt`에 기록된 경로를 사용합니다. 선택한 경로에는 `bin/java.exe`와 `bin/javac.exe`가 모두 있어야 합니다. Linux/macOS의 `build.sh`는 `TOGATE_JAVA_HOME`을 우선 사용하고, 두 환경변수가 모두 비어 있으면 기록된 경로를 사용합니다.
+Windows의 `build.cmd`는 `TOGATE_JAVA_HOME`을 우선 사용하며, 명시한 경로가 잘못되면 오류로 종료합니다. 이 변수가 비어 있으면 `JAVA_HOME`, `.togate/java-home.txt`에 기록된 경로 순서로 확인합니다. 첫 복구 시 두 경로 모두 사용할 수 없으면 runtime에 포함된 `jdk`를 사용합니다. JDK 21 이상이 필요하며 `bin/java.exe`와 `bin/javac.exe`가 모두 있어야 합니다. Linux/macOS에서는 [수동 복구 절차](#clone-후-복구와-업그레이드-검토)를 먼저 진행합니다. `build.sh`는 `TOGATE_JAVA_HOME`을 우선 사용하고, 두 환경변수가 모두 비어 있으면 기록된 경로를 사용합니다.
 
 ```powershell
 .\build.cmd clean build
@@ -27,7 +40,7 @@ Windows의 `build.cmd`는 `TOGATE_JAVA_HOME`을 우선 사용하며, 명시한 �
 
 ## STS
 
-Togate 마법사는 Buildship에 오프라인 모드·포함된 Wrapper·프로젝트 전용 캐시·선택한 JDK를 전달해 프로젝트를 가져오고 동기화합니다. CLI로 생성한 프로젝트는 Import > Gradle > Existing Gradle Project에서 같은 설정을 확인한 뒤 가져옵니다.
+첫 빌드 후 **Import > Gradle > Existing Gradle Project**에서 프로젝트를 가져옵니다. 이미 가져온 경우 프로젝트를 우클릭하고 **Gradle > Refresh Gradle Project**를 실행합니다. Gradle 설정에서 Wrapper, Offline 모드, Gradle User Home(`<프로젝트 경로>/.togate/gradle-user-home`), JDK 21을 확인합니다.
 
 ## 실행 환경
 

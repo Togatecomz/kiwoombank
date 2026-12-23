@@ -1,0 +1,214 @@
+<!-- 이벤트 상세 페이지 -->
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>키움저축은행</title>
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body class="subp customerp customer01p">
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<div class="bg_wrap">
+<nav th:replace="~{fragments/lnb :: lnb_deposit1}"></nav>
+<section  class="sec_wrap">
+			<div class="title1_wrap">
+				<h2><p>창구전용</p>정기예금</h2>
+				<p>여유자금을 일정기간 예치하여 가입시점에 약정하신 금리를<br> 만기까지 확정금리로 드리는 저금리시기에 유리한 상품 </p>
+				<div>비과세종합저축 가입시 세금 비과세 / 개인과세 15.4%</div>
+			</div>
+			<section class="title2_wrap">
+				<ul class="title2_wrap2">
+					<li class="title2_row title2_row1">
+						<h3 th:text="${deposit.cnt1}"></h3>
+						<p th:text="${deposit.cn1}"></p>
+					</li>
+					<li class="title2_row title2_row2">
+						<h3 th:text="${deposit.cnt2}"></h3>
+						<p th:text="${deposit.cn2}"></p>
+					</li>
+					<li class="title2_row title2_row3">
+						<h3 th:text="${deposit.cnt3}"></h3>
+						<p th:text="${deposit.cn3}"></p>
+					</li>
+				</ul>
+			</section>
+			<section class="title3_wrap">
+				<ul class="title3_wrap2">
+					<li>상품공시 <a class="bg_color2" href="${pageContext.request.contextPath}/!/product02p.do">바로가기</a></li>
+					<li>예금이자계산기 <button type="button" class="title_button" aria-haspopup="dialog" id="open-calculator">계산하기</button></li>
+				</ul>
+			</section>
+		</section >
+		<section class="cont1_wrap">
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row1">
+					<h3>상품개요</h3>
+					<div>여유자금을 일정기간 예치하여 가입시점에 약정하신 금리를 만기까지 확정금리로 드리는 저금리시기에 유리한 상품입니다. 매월 이자를 지급받으시는 단리식과 만기에 복리로 계산된 이자를 받으시는 복리식이 있습니다.</div>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row2">
+					<h3>가입대상</h3>
+					<div>제한없음</div>
+
+				</li>
+				<li class="cont1_row cont1_row3">
+					<h3>가입기간</h3>
+					<div>1개월 이상 ~ 24개월 이하(일단위)</div>
+					<span class="t_line2"></span>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row4">
+					<h3>계약금액</h3>
+					<div>10만원 이상</div>
+
+				</li>
+				<li class="cont1_row cont1_row5">
+					<h3>이자지급</h3>
+					<div>매월 지급식(단리) / 만기 지급식(복리)</div>
+					<span class="t_line2"></span>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row6">
+					<h3>약정이율</h3>
+					<div>
+					<div style="text-align:left;margin-left:0px;width:50%;" id="div_date">&nbsp;</div>
+                    <div style="text-align:right;margin-left:0px;margin-right:0px;width:50%;">(세전)</div>
+					<table class="bbs" id="interestList">
+						<colgroup>
+							<col width="33.33%">
+							<col width="33.33%">
+							<col width="33.33%">
+						</colgroup>
+						<tbody>
+						<tr>
+							<th>계약기간<span class="t_line"></span></th>
+							<th>단리이율<span class="t_line"></span></th>
+							<th>복리(수익율)이율</th>
+						</tr>
+							<tr  th:each="inter : ${interList}">
+								<td th:text="|${inter.period}개월|"><span class="t_line"></span></td>
+								<td th:text="|연 ${inter.isolation} %|">연 ${result.isolation}%<span class="t_line"></span></td>
+								<td th:text="|연 ${inter.welfare} %|">연 ${result.welfare}%</td>
+							</tr>
+
+						</tbody>
+					</table>
+					</div>
+				</li>
+			</ul>
+			<ul class="cont1_wrap2">
+				<li class="cont1_row cont1_row7">
+					<h3>중도해지 및 만기 후 이율</h3>
+					<div>
+					<div style="text-align:left;margin-left:0px;width:50%;" >&nbsp;</div>
+                    <div style="text-align:right;margin-left:0px;margin-right:0px;width:50%;">(세전)</div>
+					<table class="bbs">
+						<colgroup>
+							<col width="33.33%">
+							<col width="33.33%">
+							<col width="33.33%">
+						</colgroup>
+						<tbody>
+						<tr>
+							<td colspan="3" style="text-align:left">[2019년 7월 1일 이후 신규계좌]<span class="t_line"></span></td>
+						</tr>
+						<tr>
+							<th>계약기간<span class="t_line"></span></th>
+							<th>중도해지 이율<span class="t_line"></span></th>
+							<th>만기 후 이율</th>
+						</tr>
+						<tr>
+							<td>1개월 미만 <span class="t_line"></span></td>
+							<td>연 0.2%(신규시점의 보통예금금리)<span class="t_line"></span></td>
+							<td rowspan="3">
+								- 만기 후 1개월 이내 : 약정금리와 현행동일상품 금리 중 낮은금리(1개월고정)<br/>
+								- 만기후 1개월 초과 : 연 0.2%<br/>(신규시점의 보통예금금리)
+							</td>
+						</tr>
+							<tr>
+							<td>1개월 이상 <span class="t_line"></span></td>
+							<td>약정금리의 50%<span class="t_line"></span></td>
+						</tr>
+						</tr>
+							<tr>
+							<td>12개월 이상 <span class="t_line"></span></td>
+							<td>약정금리의 55%<span class="t_line"></span></td>
+							</tr>
+						</tr>
+						<tr>
+							<td colspan="3" style="text-align:left">[2019년 7월 1일 이전 신규계좌]<span class="t_line"></span></td>
+						</tr>
+						<tr>
+							<th>계약기간<span class="t_line"></span></th>
+							<th>중도해지 이율<span class="t_line"></span></th>
+							<th>만기 후 이율</th>
+						</tr>
+						<tr>
+							<td>3개월 미만 <span class="t_line"></span></td>
+							<td>연 0.3%<span class="t_line"></span></td>
+							<td rowspan="3">
+								- 만기 후 해지일 전까지 연 0.5%
+							</td>
+						</tr>
+							<tr>
+							<td>3개월 이상 <span class="t_line"></span></td>
+							<td>연 0.5%<span class="t_line"></span></td>
+						</tr>
+						</tr>
+							<tr>
+							<td>6개월 이상 <span class="t_line"></span></td>
+							<td>연 1.0%<span class="t_line"></span></td>
+						</tr>
+						<tr>
+							<td colspan="3" style="text-align:left">※ 2016년2월29일 이전 신규계좌는 별도적용(전화문의) <span class="t_line"></span></td>
+						</tr>
+						<!--<tr>
+							<td colspan="3" style="text-align:left">*적용기준일 : 2019년 7월1일 신규가입분부터 적용 <span class="t_line"></span></td>
+						</tr>-->
+						</tbody>
+					</table>
+					</div>
+				</li>
+			</ul>
+		</section>
+		<section class="cont2_wrap">
+			<h3>유의사항</h3>
+			<ul class="cont2_wrap3">
+                <li id="li_date"></li>
+				<li>본 상품은 창구전용상품입니다.</li>
+				<li>중도해지 및 제신고, 예적금담보대출은 본인만 처리 가능합니다.</li>
+				<li>영업일 외에는 신규 / 해지 / 대출신청이 불가능합니다.</li>
+				<li>중도해지이율 및 만기후이율은 신규일 기준 영업점과 인터넷홈페이지에 고시된 이율이 적용됩니다.</li>
+			</ul>
+		</section>
+		<section class="cont3_wrap">
+			<div class="cont3_row cont3_row1"></div>
+			<div class="cont3_row cont3_row2">이 예금은 예금자보호법에 따라 예금보험공사가 보호하되, 보호 한도는 본 상호저축은행에 있는 귀하의 모든 예금보호 대상금융상품의 원금과 소정의 이자를 합하여 1인당 "최고 5천만원" 이며, 5천만원을 초과하는 나머지 금액은 보호하지 않습니다.</div>
+		</section>
+		<section class="cont4_wrap">
+			<div class="cont_t1" id="delibNo">준법감시인 심의필 제${delibNo}호(${delibDate})</div>
+		</section>
+
+</div>
+<footer th:replace="~{fragments/footer :: siteFooter}"></footer>
+<th:block th:replace="~{fragments/calculator :: calculatorPop}"></th:block>
+</body>
+<script>
+	const cal = document.getElementById("calculator"); // 계싼기
+	document.getElementById("open-calculator").addEventListener(
+			"click", function(){cal.showModal();});
+
+	document.getElementById("close-deposit-calculator")
+			.addEventListener("click" , function(){
+				cal.close();
+			});
+
+
+</script>
+</html>

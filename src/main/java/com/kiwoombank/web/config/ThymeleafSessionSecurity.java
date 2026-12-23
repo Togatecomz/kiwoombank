@@ -78,6 +78,8 @@ public class ThymeleafSessionSecurity {
         http.authorizeHttpRequests(authorize -> authorize
             .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
             .requestMatchers(HttpMethod.GET, "/api/security/csrf").permitAll()
+            .requestMatchers(HttpMethod.GET, "/support", "/support/**").permitAll()
+            .requestMatchers(HttpMethod.HEAD, "/support", "/support/**").permitAll()
             .requestMatchers("/login", "/css/**", "/js/**", "/images/**", "/webjars/**", "/favicon.ico").permitAll()
             .requestMatchers("/admin/**", "/api/admin/**").hasRole("ADMIN")
             .requestMatchers("/api/**").hasRole("USER")

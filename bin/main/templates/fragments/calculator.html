@@ -1,0 +1,93 @@
+<dialog id="calculator" class="calculator_pop_wrap"
+		th:fragment="calculatorPop" >
+
+	<form name="Form1" id="Form1" onsubmit="return false;">
+        <div class="calculator_pop">
+            <div class="calculator_title">
+                <h2>예금이자계산기</h2>
+                <button type="button" id="close-deposit-calculator">X</button>
+             </div>
+            <div class="calculator_cont">
+                <fieldset class="fieldset01">
+                    <label>상품</label>
+                    <label for="in1"></label>
+                    <select name="in1" class="no si_110 select title_select" id="in1" onchange="chg_in1(this);">
+                        <%--<option value="정기예금(단리)">정기예금(단리)</option>--%>
+                        <%--<option value="정기예금(복리)">정기예금(복리)</option>--%>
+                        <%--<option value="e-plus정기예금(단리)">e-plus정기예금(단리)</option>--%>
+                        <%--<option value="e-plus정기예금(복리)">e-plus정기예금(복리)</option>--%>
+                    </select>
+
+                </fieldset>
+                <fieldset class="fieldset02">
+                    <label>납입기간</label>
+                    <label for="in4"></label>
+                    <select class="select title_select" name="in4" id="in4" onchange="chg_ins_mon();">
+                        <option value="">납입기간 선택</option>
+                        <option value="1">1개월</option>
+                        <option value="2">2개월</option>
+                        <option value="3">3개월</option>
+                        <option value="4">4개월</option>
+                        <option value="5">5개월</option>
+                        <option value="6">6개월</option>
+                        <option value="7">7개월</option>
+                        <option value="8">8개월</option>
+                        <option value="9">9개월</option>
+                        <option value="10">10개월</option>
+                        <option value="11">11개월</option>
+                        <option value="12">12개월</option>
+                        <option value="13">13개월</option>
+                        <option value="14">14개월</option>
+                        <option value="15">15개월</option>
+                        <option value="16">16개월</option>
+                        <option value="17">17개월</option>
+                        <option value="18">18개월</option>
+                        <option value="19">19개월</option>
+                        <option value="20">20개월</option>
+                        <option value="21">21개월</option>
+                        <option value="22">22개월</option>
+                        <option value="23">23개월</option>
+                        <option value="24">24개월</option>
+                    </select>
+                    <input type="hidden" name="pdc_interest" id="pdc_interest" value="" alt="이율" />
+                </fieldset>
+                <fieldset class="fieldset03">
+                    <label>연이율</label>
+                    <span id="textfield1"></span> %
+                </fieldset>
+                <fieldset class="fieldset04">
+                    <label>예금금액</label>
+                    <input type="text" class="no" id="in3" name="in3" value="" OnKeyDown="CheckEnter(this.form,this);" onkeyup="this.value = Text2Currency(Currency2Text(this.value)); if(!digitstr_pay(this.value)){alert('숫자만 입력하실수 있습니다.');this.value='';}" alt="월납입액" style="text-align:right;padding-right:5px;" /> 원
+                </fieldset>
+                <fieldset class="fieldset05">
+                    <label>세율</label>
+                    <input type="hidden" name="pdc_interest" id="pdc_interest" value="" alt="이율" />
+
+                    <label for="in2"></label>
+                    <select class="select title_select" name="in2" id="in2" OnKeyDown="CheckEnter(this.form,this);">
+                        <option>일반세율</option>
+                        <option>비과세종합저축</option>
+                    </select>
+                </fieldset>
+                <div class="btn_wrap">
+                    <input type="reset" onclick="javascript:goReset();" class="s_type1" value="초기화">
+                    <input type="button" onclick="javascript:getInterest1('');" value="계산하기">
+                </div>
+            </div>
+            <div class="calculator_cont2">
+                <fieldset class="fieldset06">
+                    <label>원금<span class="t_line"></span></label>
+                    <span id="textfield0"></span> 원
+                </fieldset>
+                <fieldset class="fieldset06">
+                    <label>이자<span class="t_line"></span></label>
+                    <span id="textfield3"></span> 원 (세후지급액) <span style="display: none;">세전지급액<span  name="textfield2" id="textfield2"></span></span>
+                </fieldset>
+                <fieldset class="fieldset06">
+                    <label>만기일<span class="t_line"></span></label>
+                    <span id="textfield4"></span>
+                </fieldset>
+            </div>
+        </div>
+	</form>
+</dialog>

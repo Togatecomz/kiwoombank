@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<nav th:fragment="lnb_customer" class="lnb_wrap">
+		<ul>
+			<li class="lnb_t1">고객센터</li>
+			<li class="lnb_t2"><span id="lnbTitle"></span> <img src="../../images/lnb_icon.png" alt="하위메뉴 더보기">
+				<div class="lnb_t2_wrap">
+					<a href="${pageContext.request.contextPath}/jsp/customer/customer01p.jsp">공지사항</a>
+					<a href="${pageContext.request.contextPath}/jsp/customer/customer03p.jsp">서식자료실</a>
+					<a href="${pageContext.request.contextPath}/jsp/customer/customer02p.jsp">이벤트</a>
+					<a href="${pageContext.request.contextPath}/jsp/customer/customer04p.jsp">전자금융이용안내</a>
+					<a href="${pageContext.request.contextPath}/jsp/customer/customer11p.jsp">개인정보정책</a>
+					<a href="${pageContext.request.contextPath}/jsp/customer/customer16p.jsp">자주묻는질문</a>
+					<a href="${pageContext.request.contextPath}/jsp/customer/customer18p.jsp">주소일괄변경서비스</a>
+					<a href="${pageContext.request.contextPath}/jsp/customer/customer21p.jsp">고객의소리</a>
+				</div>
+			</li>
+		</ul>
+	</nav>
+
+	<nav th:fragment="lnb_deposit1" class="lnb_wrap">
+		<ul>
+			<li class="lnb_t1">예금상품</li>
+			<li class="lnb_t2">목돈굴리기 <img src="${pageContext.request.contextPath}/images/lnb_icon.png" alt="하위메뉴 더보기">
+				<div class="lnb_t2_wrap">
+					<a href="${pageContext.request.contextPath}/!/deposit01p.do">목돈굴리기</a>
+					<a href="${pageContext.request.contextPath}/!/deposit05p.do">목돈만들기</a>
+					<a href="${pageContext.request.contextPath}/!/deposit08p.do">그외예금상품</a>
+					<a href="${pageContext.request.contextPath}/!/deposit11p.do">기타</a>
+				</div>
+			</li>
+			<li class="lnb_t3"><span id="lnbTitle"></span> <img src="${pageContext.request.contextPath}/images/lnb_icon.png" alt="하위메뉴 더보기">
+                	<div class="lnb_t3_wrap">
+					<a href="${pageContext.request.contextPath}/!/deposit01p.do">정기예금</a>
+					<a href="${pageContext.request.contextPath}/!/deposit02p.do">e-plus 정기예금 </a>
+					<a href="${pageContext.request.contextPath}/!/deposit03p.do">SB톡톡 정기예금 </a>
+					<a id="deposit04pLnb" href="${pageContext.request.contextPath}/!/deposit04p.do">3,6 법인정기예금 </a>
+                    <a href="${pageContext.request.contextPath}/!/deposit13p.do">퇴직연금 정기예금 </a>
+
+                    <!-- 2019.03.12 추가 -->
+                    <a href="${pageContext.request.contextPath}/!/deposit14p.do">키움히어로즈 정기예금 </a>
+                    <!-- // 2019.03.12 추가 -->
+
+				</div>
+			</li>
+		</ul>
+	</nav>
+
+	<nav th:fragment="lnb_deposit2" class="lnb_wrap">
+		<ul>
+			<li class="lnb_t1">예금상품</li>
+			<li class="lnb_t2">목돈만들기<img src="${pageContext.request.contextPath}/images/lnb_icon.png" alt="하위메뉴 더보기">
+				<div class="lnb_t2_wrap">
+					<a href="${pageContext.request.contextPath}/!/deposit01p.do">목돈굴리기</a>
+					<a href="${pageContext.request.contextPath}/!/deposit05p.do">목돈만들기</a>
+					<a href="${pageContext.request.contextPath}/!/deposit08p.do">그외예금상품</a>
+					<a href="${pageContext.request.contextPath}/!/deposit11p.do">기타</a>
+				</div>
+			</li>
+			<li class="lnb_t3"><span id="lnbTitle"></span><img src="${pageContext.request.contextPath}/images/lnb_icon.png" alt="하위메뉴 더보기">
+                	<div class="lnb_t3_wrap">
+					<a href="${pageContext.request.contextPath}/!/deposit05p.do">정기적금 </a>
+					<a href="${pageContext.request.contextPath}/!/deposit06p.do">e-plus 정기적금 </a>
+					<a href="${pageContext.request.contextPath}/!/deposit07p.do">SB톡톡 정기적금 </a>
+				</div>
+			</li>
+		</ul>
+	</nav>
+
+</html>

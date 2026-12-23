@@ -27,7 +27,7 @@ public class SamplePageController {
         this.responses = responses;
     }
 
-    @GetMapping({"/", "/sample"})
+    @GetMapping({ "/", "/sample"})
     public String index(@ModelAttribute("sampleForm") SampleForm form, Model model) {
         if (!model.containsAttribute("message")) model.addAttribute("message", service.greeting(null).get("message"));
         return "sample/index";
@@ -38,9 +38,13 @@ public class SamplePageController {
             BindingResult errors, Model model, RedirectAttributes redirect) {
         if (errors.hasErrors()) {
             model.addAttribute("message", "Please check the form.");
+            System.out.println("ERRR");
+            System.out.println(errors.toString());
+
             return "sample/index";
         }
         redirect.addFlashAttribute("message", service.greeting(form.getName()).get("message"));
+        System.out.println("NO ERRR");
         return "redirect:/sample";
     }
 
