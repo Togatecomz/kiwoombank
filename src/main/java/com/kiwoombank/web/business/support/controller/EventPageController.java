@@ -1,6 +1,6 @@
 package com.kiwoombank.web.business.support.controller;
 
-import com.kiwoombank.web.business.support.service.BoardService;
+import com.kiwoombank.web.business.support.service.BoardService1;
 import com.kiwoombank.web.config.AopConfig;
 
 import java.util.ArrayList;
@@ -20,9 +20,9 @@ import com.togate.framework.utils.pagination.TogatePage;
 
 @Controller
 public class EventPageController {
-	private final BoardService service;
+	private final BoardService1 service;
 
-	public EventPageController(BoardService service) {
+	public EventPageController(BoardService1 service) {
 		this.service = service;
 
 	}

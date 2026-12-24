@@ -24,7 +24,7 @@ import com.togate.framework.utils.pagination.TogatePageRequest;
 import jakarta.annotation.PostConstruct;
 
 @Service
-public class BoardService {
+public class BoardService1 {
 
 
     private static final String EVENT_BOARD_ID = "BBSMSTR_000000000052";

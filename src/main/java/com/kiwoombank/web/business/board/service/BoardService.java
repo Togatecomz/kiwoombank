@@ -12,7 +12,6 @@ public class BoardService {
 	public BoardService() {
 		this.repository = new BoardRepository();
 
-		// TODO Auto-generated constructor stub
 	}
 
 	public List<Map<String,Object>> findAll(){
